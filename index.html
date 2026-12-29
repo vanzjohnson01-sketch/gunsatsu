@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f0ece1" />
+  <title>Gunsetsu — Lizandro V. Mamusog · 90s Rough Layout Portfolio</title>
+  <meta
+    name="description"
+    content="Lizandro V. Mamusog (Gunsetsu) — Web, AI Film, AI Visuals & Mobile. Custom websites, web applications, and automated review links & QR codes for local shops."
+  />
+  <link rel="icon" type="image/png" href="./logo-icon.png" />
+  <link rel="apple-touch-icon" href="./logo-icon.png" />
+  <meta property="og:title" content="Gunsetsu — Lizandro V. Mamusog" />
+  <meta property="og:description" content="Custom websites, web applications, and automated review links & QR codes for local shops." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./logo.png" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — 1990s ANIME ROUGH LAYOUT / GENGA DRAFTING SHEET
+       Zero WebGL / Zero Three.js · Strictly GPU-Composited 60fps CSS Layers
+       ========================================================================= */
+    :root {
+      --paper-light: #f0ece1;
+      --paper-mid: #eae4d5;
+      --paper-edge: #e2dccb;
+      --paper-card: #f6f2e8;
+      --ink: #1a1917;
+      --ink-sketch: #44403a;
+      --graphite: #706a60;
+      --guide-red: #c92a2a;
+      --guide-red-line: rgba(201, 42, 42, 0.55);
+      --slate-bg: #111110;
+      --slate-fg: #f2eee3;
+
+      --font-mono: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+      --font-condensed: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-sans: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--paper-light);
+      background-image: radial-gradient(
+        ellipse 88% 82% at 50% 45%,
+        var(--paper-light) 0%,
+        var(--paper-mid) 62%,
+        var(--paper-edge) 100%
+      );
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--guide-red);
+      color: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--guide-red);
+      outline-offset: 2px;
+    }
+
+    /* Static lightweight paper-grain overlay (zero animated filters) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* =========================================================================
+       2. GENGA SHEET SHELL — TOP MARGIN, MAIN FRAME, SLATE BAR, PEG HOLES
+       ========================================================================= */
+    .genga-sheet {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 30px minmax(0, 1fr) 46px 26px;
+      padding: 6px 22px 4px;
+    }
+
+    /* Top paper margin outside the frame */
+    .sheet-top-margin {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 2px;
+      font-family: var(--font-condensed);
+      color: var(--ink);
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 600ms var(--ease-out),
+        transform 600ms var(--ease-out);
+    }
+
+    body.is-ready .sheet-top-margin {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .margin-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-sketch);
+    }
+
+    .motion-toggle {
+      padding: 1px 6px;
+      border: 1px solid var(--ink-sketch);
+      background: rgba(255, 255, 255, 0.55);
+      font-family: var(--font-condensed);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: background-color 160ms var(--ease-io), color 160ms var(--ease-io);
+    }
+
+    .motion-toggle:hover,
+    .motion-toggle.is-on {
+      background: var(--ink);
+      color: var(--slate-fg);
+    }
+
+    .motion-off .anime-train,
+    .motion-off .anime-clouds,
+    .motion-off .stage-card {
+      animation: none !important;
+    }
+
+    .margin-center {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .margin-stamp {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      will-change: transform, opacity;
+      transition:
+        opacity 160ms var(--ease-io),
+        transform 200ms var(--ease-out);
+    }
+
+    .margin-stamp.is-swapping {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+
+    /* Main Outer Ink Animation Frame (3D perspective stage) */
+    .layout-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border: 2px solid var(--ink);
+      background: linear-gradient(180deg, #ede8dc 0%, #e5dfd0 100%);
+      overflow: hidden;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 600ms var(--ease-out) 80ms,
+        transform 600ms var(--ease-out) 80ms;
+    }
+
+    body.is-ready .layout-stage {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Inner Red Camera-Safe Rectangle + Crosshairs */
+    .camera-safe-guide {
+      position: absolute;
+      inset: 18px 24px 16px 24px;
+      border: 1px solid var(--guide-red-line);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .camera-safe-guide::before,
+    .camera-safe-guide::after {
+      content: "";
+      position: absolute;
+      background: rgba(201, 42, 42, 0.25);
+    }
+
+    /* Faint vertical & horizontal layout center axes */
+    .camera-safe-guide::before {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+    }
+
+    .camera-safe-guide::after {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+    }
+
+    .guide-tick {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--guide-red);
+      border-style: solid;
+    }
+
+    .guide-tick.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .guide-tick.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .guide-tick.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .guide-tick.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    /* Top-right bold layer mark 'A' inside frame */
+    .layer-mark-a {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      z-index: 16;
+      pointer-events: none;
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       3. ZERO-LAG 3D CSS PARALLAX PLANES & LIVING 90s ANIME MOTION
+       ========================================================================= */
+    .parallax-plane {
+      position: absolute;
+      inset: -26px;
+      will-change: transform;
+      transform-style: preserve-3d;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes trainGlide {
+      0% { transform: translate3d(-440px, 0, 0); }
+      100% { transform: translate3d(540px, 0, 0); }
+    }
+
+    @keyframes cloudDriftSlow {
+      0%, 100% { transform: translate3d(-18px, 0, 0); }
+      50% { transform: translate3d(22px, -4px, 0); }
+    }
+
+    @keyframes cardBobA {
+      0%, 100% { transform: translate3d(0, -6px, 0) rotate(-0.7deg); }
+      50% { transform: translate3d(0, -12px, 8px) rotate(-0.2deg); }
+    }
+
+    @keyframes cardBobB {
+      0%, 100% { transform: translate3d(0, 8px, 4px); }
+      50% { transform: translate3d(0, 1px, 12px); }
+    }
+
+    @keyframes cardBobC {
+      0%, 100% { transform: translate3d(0, -6px, 0) rotate(0.7deg); }
+      50% { transform: translate3d(0, -12px, 8px) rotate(0.2deg); }
+    }
+
+    .anime-train {
+      will-change: transform;
+      animation: trainGlide 16s linear infinite;
+    }
+
+    .anime-clouds {
+      will-change: transform;
+      animation: cloudDriftSlow 22s ease-in-out infinite;
+    }
+
+    /* Layer 0: Far BG Window + Monochrome Pencil Cityscape + Elevated Train */
+    .plane-bg {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bg-custom-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out);
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    .bg-custom-img.is-loaded {
+      opacity: 0.42;
+    }
+
+    .bg-anime-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Layer 2: Foreground Drafting Notes, BG Arrows & CAMERA B Callouts */
+    .plane-fg {
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .callout-bg {
+      position: absolute;
+      top: 48px;
+      left: 33%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-sketch);
+      opacity: 0.85;
+    }
+
+    .callout-bg span {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .callout-cam-left {
+      position: absolute;
+      left: 64px;
+      bottom: 27%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-condensed);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .callout-cam-right {
+      position: absolute;
+      right: 64px;
+      bottom: 26%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--font-condensed);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .sketch-pointer {
+      position: absolute;
+      bottom: 27%;
+      right: 19%;
+      width: 56px;
+      height: 28px;
+      color: var(--ink);
+      opacity: 0.85;
+      will-change: transform;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    /* =========================================================================
+       4. LAYER 1 (MIDGROUND) — INTERACTIVE STAGE CONTENT + FLOATING CARDS
+       ========================================================================= */
+    .stage-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: 20px 38px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .stage-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Top Bar inside stage: Brand Identity + Filter Tags */
+    .hud-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-right: 44px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 600ms var(--ease-out) 160ms,
+        transform 600ms var(--ease-out) 160ms;
+    }
+
+    body.is-ready .hud-top-row {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 12px 5px 8px;
+      background: rgba(253, 246, 238, 0.96);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .brand-pill:hover {
+      transform: translate3d(0, -1px, 0);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .brand-lockup {
+      height: 30px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      padding-right: 10px;
+      border-right: 1px solid rgba(26, 25, 23, 0.25);
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--graphite);
+    }
+
+    /* Filter tag strip */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .filter-tag {
+      padding: 5px 9px;
+      background: rgba(246, 242, 232, 0.88);
+      border: 1px solid var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition:
+        transform 180ms var(--ease-out),
+        background-color 160ms var(--ease-io),
+        color 160ms var(--ease-io);
+    }
+
+    .filter-tag:hover {
+      background: #ffffff;
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .filter-tag.is-active {
+      background: var(--ink);
+      color: var(--slate-fg);
+    }
+
+    .filter-tag.is-active::after {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--guide-red);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    /* 3 Floating Framed Anime Storyboard Stage Cards (True 3D depth plane) */
+    .cards-stage-wrap {
+      will-change: transform;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+      transform: translate3d(0, 0, 0);
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .stage-cards {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+      transform-style: preserve-3d;
+    }
+
+    .stage-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 8px 10px 9px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition:
+        opacity 300ms var(--ease-out),
+        transform 260ms var(--ease-out),
+        box-shadow 220ms var(--ease-out),
+        border-color 180ms var(--ease-io);
+    }
+
+    /* Continuous gentle 3D floating cel motion */
+    .stage-card[data-slot="0"].is-visible {
+      opacity: 1;
+      animation: cardBobA 5.8s ease-in-out infinite;
+    }
+
+    .stage-card[data-slot="1"].is-visible {
+      opacity: 1;
+      animation: cardBobB 6.4s ease-in-out infinite;
+    }
+
+    .stage-card[data-slot="2"].is-visible {
+      opacity: 1;
+      animation: cardBobC 6.1s ease-in-out infinite;
+    }
+
+    .stage-card.is-visible:hover {
+      animation: none;
+      box-shadow: 10px 12px 0 var(--ink);
+      border-color: var(--ink);
+      z-index: 6;
+      transition:
+        transform 80ms linear,
+        box-shadow 200ms var(--ease-out);
+    }
+
+    .stage-card.is-exiting {
+      opacity: 0 !important;
+      transform: translate3d(0, 10px, 0) scale(0.98) !important;
+      transition:
+        opacity 220ms var(--ease-io),
+        transform 220ms var(--ease-io);
+    }
+
+    .card-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid rgba(26, 25, 23, 0.25);
+    }
+
+    .card-stage-label {
+      font-family: var(--font-condensed);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .card-price-badge {
+      padding: 1px 6px;
+      background: var(--ink);
+      color: var(--slate-fg);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .stage-card[data-featured="true"] .card-price-badge {
+      background: var(--guide-red);
+      color: #ffffff;
+    }
+
+    .card-headline {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .card-art-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6.2;
+      border: 1.2px solid var(--ink);
+      background: #ece7da;
+      overflow: hidden;
+    }
+
+    .card-art-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-cut-tag {
+      position: absolute;
+      bottom: 5px;
+      right: 6px;
+      padding: 1px 5px;
+      background: rgba(246, 242, 232, 0.9);
+      border: 1px solid var(--ink);
+      font-family: var(--font-condensed);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    .card-foot-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .card-tag {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px 5px;
+      border: 1px solid rgba(68, 64, 58, 0.45);
+      color: var(--ink-sketch);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .card-inspect {
+      font-family: var(--font-condensed);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--guide-red);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       5. LOWER DESK DRAFTING SHEETS — OWNER INFO, SERVICES, STACK & CONNECT
+       ========================================================================= */
+    /* Animated 1990s Anime Coding Character & Workstation (Zero-Lag GPU CSS) */
+    .coder-hero-wrap {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 175px;
+      max-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      margin: -4px 0 -10px;
+    }
+
+    .anime-coder-svg {
+      width: min(820px, 100%);
+      height: 100%;
+      max-height: 290px;
+      display: block;
+      overflow: visible;
+    }
+
+    .dev-torso { transform-box: fill-box; transform-origin: 50% 100%; animation: devBreathe 3.8s ease-in-out infinite; will-change: transform; }
+    .dev-head { transform-box: fill-box; transform-origin: 58% 88%; animation: devHeadNod 4.4s ease-in-out infinite; will-change: transform; }
+    .dev-eyelid { transform-box: fill-box; transform-origin: 50% 0%; transform: scaleY(0); animation: devBlink 4.6s ease-in-out infinite; will-change: transform; }
+    .dev-arm-left { transform-box: fill-box; transform-origin: 85% 15%; animation: typeArmL 0.42s ease-in-out infinite; will-change: transform; }
+    .dev-arm-right { transform-box: fill-box; transform-origin: 88% 12%; animation: typeArmR 0.36s ease-in-out infinite; will-change: transform; }
+    .code-line { transform-box: fill-box; transform-origin: 0% 50%; will-change: transform, opacity; }
+    .cl-1 { animation: typeCodeLine 4.2s steps(12, end) infinite; }
+    .cl-2 { animation: typeCodeLine 4.2s steps(16, end) 0.45s infinite; }
+    .cl-3 { animation: typeCodeLine 4.2s steps(14, end) 0.9s infinite; }
+    .cl-4 { animation: typeCodeLine 4.2s steps(15, end) 1.35s infinite; }
+    .cl-5 { animation: typeCodeLine 4.2s steps(10, end) 1.8s infinite; }
+    .cl-6 { animation: typeCodeLine 4.2s steps(16, end) 2.25s infinite; }
+    .cl-7 { animation: typeCodeLine 4.2s steps(12, end) 2.7s infinite; }
+    .code-cursor { animation: cursorBlink 0.72s steps(2, start) infinite; }
+    .type-spark { transform-box: fill-box; transform-origin: 50% 100%; animation: sparkPop 0.55s ease-out infinite; will-change: transform, opacity; }
+    .mug-steam { will-change: transform, opacity; }
+    .ms-1 { animation: steamRise 3.2s ease-in-out infinite; }
+    .ms-2 { animation: steamRise 3.2s ease-in-out 1.4s infinite; }
+    .laptop-screen-glow { animation: screenPulse 2.8s ease-in-out infinite; }
+
+    @keyframes devBreathe { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -2.5px, 0); } }
+    @keyframes devHeadNod { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-2.2deg); } 70% { transform: rotate(1.1deg); } }
+    @keyframes devBlink { 0%, 91%, 100% { transform: scaleY(0); } 94%, 96% { transform: scaleY(1); } }
+    @keyframes typeArmL { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(-2px, 3px, 0) rotate(-1.8deg); } }
+    @keyframes typeArmR { 0%, 100% { transform: translate3d(0, 2px, 0) rotate(-1.2deg); } 50% { transform: translate3d(-2.5px, -1.5px, 0) rotate(1.6deg); } }
+    @keyframes typeCodeLine { 0%, 8% { transform: scaleX(0); opacity: 0.4; } 26%, 86% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0.25; } }
+    @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes sparkPop { 0%, 100% { opacity: 0; transform: translate3d(0, 3px, 0) scale(0.75); } 45% { opacity: 0.9; transform: translate3d(0, -2px, 0) scale(1); } }
+    @keyframes steamRise { 0% { opacity: 0; transform: translate3d(0, 4px, 0); } 35% { opacity: 0.65; } 100% { opacity: 0; transform: translate3d(3px, -14px, 0); } }
+    @keyframes screenPulse { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+
+    .desk-sheets {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 14px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 600ms var(--ease-out) 300ms,
+        transform 600ms var(--ease-out) 300ms;
+    }
+
+    body.is-ready .desk-sheets {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .drafting-note {
+      background: rgba(246, 242, 232, 0.94);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 rgba(26, 25, 23, 0.85);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(68, 64, 58, 0.5);
+      padding-bottom: 5px;
+    }
+
+    .note-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--guide-red);
+    }
+
+    .note-disciplines {
+      font-family: var(--font-condensed);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-sketch);
+    }
+
+    .note-tagline {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .note-desc {
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--ink-sketch);
+    }
+
+    .connect-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .connect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      background: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink);
+      transition:
+        background-color 160ms var(--ease-io),
+        color 160ms var(--ease-io),
+        transform 180ms var(--ease-out);
+    }
+
+    .connect-btn:hover {
+      background: var(--ink);
+      color: var(--slate-fg);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .connect-btn .arrow {
+      color: var(--guide-red);
+    }
+
+    /* Compact Tech Stack Panel */
+    .stack-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .stack-tab {
+      padding: 1px 6px;
+      font-family: var(--font-condensed);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      border: 1px solid transparent;
+      transition: background-color 150ms var(--ease-io), color 150ms var(--ease-io);
+    }
+
+    .stack-tab.is-active {
+      background: var(--ink);
+      color: var(--slate-fg);
+    }
+
+    .stack-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 180ms var(--ease-io);
+    }
+
+    .stack-grid.is-switching {
+      opacity: 0;
+    }
+
+    .stack-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .stack-group.is-hidden {
+      display: none;
+    }
+
+    .stack-cat {
+      font-family: var(--font-condensed);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--graphite);
+      margin-right: 4px;
+    }
+
+    .stack-chip {
+      padding: 1.5px 5.5px;
+      font-size: 9.5px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(26, 25, 23, 0.28);
+    }
+
+    /* =========================================================================
+       6. BOTTOM PRODUCTION SLATE BAR + AUTHENTIC ANIMATION PEG HOLES
+       ========================================================================= */
+    .slate-bar {
+      margin-top: 6px;
+      height: 40px;
+      background: var(--slate-bg);
+      color: var(--slate-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 600ms var(--ease-out),
+        transform 600ms var(--ease-out);
+    }
+
+    body.is-ready .slate-bar {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .slate-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .slate-brand-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      padding-right: 12px;
+      border-right: 1px solid rgba(242, 238, 227, 0.28);
+    }
+
+    .slate-brand {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .slate-name {
+      font-family: var(--font-condensed);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c2bcb0;
+    }
+
+    .slate-center {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f2eee3;
+      white-space: nowrap;
+    }
+
+    .slate-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .slate-right a:hover {
+      color: #ff6b6b;
+    }
+
+    .slate-logo-icon,
+    .slate-crest {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(242, 238, 227, 0.25);
+    }
+
+    .modal-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-brand-logo {
+      height: 22px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border: 1px solid rgba(26, 25, 23, 0.25);
+      background: #fdf6ee;
+      padding: 2px 5px;
+    }
+
+    /* Authentic Anime Cel Registration Peg Holes below the black slate */
+    .peg-holes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: min(19vw, 240px);
+      height: 26px;
+      pointer-events: none;
+    }
+
+    .peg-slot {
+      width: 44px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(68, 64, 58, 0.55);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1.5px 2px rgba(26, 25, 23, 0.22);
+    }
+
+    .peg-circle {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(68, 64, 58, 0.55);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1.5px 2px rgba(26, 25, 23, 0.22);
+    }
+
+    /* =========================================================================
+       7. STORYBOARD DETAIL MODAL (SMOOTH FADE-IN / FADE-OUT)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      background: rgba(17, 17, 16, 0.54);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+      transition: opacity 280ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      position: relative;
+      width: min(780px, 100%);
+      max-height: calc(100dvh - 56px);
+      overflow-y: auto;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 22px 24px 20px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+      will-change: transform, opacity;
+      transition:
+        opacity 300ms var(--ease-out),
+        transform 300ms var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .modal-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(201, 42, 42, 0.42);
+      pointer-events: none;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--ink-sketch);
+    }
+
+    .modal-kicker {
+      font-family: var(--font-condensed);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--guide-red);
+      margin-bottom: 3px;
+    }
+
+    .modal-title {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      padding: 5px 10px;
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--slate-fg);
+    }
+
+    .modal-art {
+      margin-top: 14px;
+      aspect-ratio: 16 / 7;
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: #ece7da;
+      overflow: hidden;
+    }
+
+    .modal-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-body {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    .modal-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--guide-red);
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .modal-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .modal-list li {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-sketch);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .modal-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--guide-red);
+    }
+
+    .modal-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ink-sketch);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--ink);
+      color: var(--slate-fg);
+      border: 1.5px solid var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal-cta:hover {
+      background: var(--guide-red);
+      border-color: var(--guide-red);
+    }
+
+    .modal-cta.secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .modal-cta.secondary:hover {
+      background: var(--ink);
+      color: var(--slate-fg);
+      border-color: var(--ink);
+    }
+
+    /* =========================================================================
+       8. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================= */
+    @media (max-width: 1100px) {
+      .genga-sheet {
+        padding: 6px 14px 4px;
+      }
+
+      .stage-content {
+        padding: 22px 28px 18px;
+      }
+
+      .stage-cards {
+        gap: 14px;
+      }
+
+      .slate-center {
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html,
+      body {
+        overflow: hidden;
+      }
+
+      .genga-sheet {
+        padding: 4px 10px 4px;
+        grid-template-rows: 26px minmax(0, 1fr) 46px 22px;
+      }
+
+      .margin-center {
+        display: none;
+      }
+
+      .margin-stamp {
+        font-size: 11px;
+      }
+
+      .camera-safe-guide {
+        inset: 10px 10px 10px 10px;
+      }
+
+      .layer-mark-a {
+        top: 8px;
+        right: 12px;
+        font-size: 20px;
+      }
+
+      .callout-bg,
+      .callout-cam-left,
+      .callout-cam-right,
+      .sketch-pointer {
+        display: none;
+      }
+
+      .stage-content {
+        padding: 16px 14px 18px;
+        gap: 12px;
+        justify-content: flex-start;
+      }
+
+      .hud-top-row {
+        padding-right: 28px;
+      }
+
+      .cards-stage-wrap {
+        flex: 0 0 auto;
+        display: block;
+      }
+
+      .stage-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stage-card[data-slot].is-visible {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+
+      .desk-sheets {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .slate-bar {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .coder-hero-wrap {
+        flex: 0 0 auto;
+        min-height: 150px;
+        max-height: 180px;
+        margin: 2px 0;
+      }
+
+      .slate-center {
+        display: none;
+      }
+
+      .slate-brand-stack {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .slate-brand {
+        font-size: 11px;
+      }
+
+      .slate-name {
+        font-size: 8.5px;
+      }
+
+      .slate-right {
+        font-size: 8.5px;
+        gap: 5px;
+      }
+
+      .slate-crest {
+        display: none;
+      }
+
+      .peg-holes {
+        gap: 74px;
+        height: 22px;
+      }
+
+      .peg-slot {
+        width: 34px;
+        height: 8px;
+      }
+
+      .peg-circle {
+        width: 13px;
+        height: 13px;
+      }
+
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anime-train {
+        animation-duration: 38s;
+      }
+
+      .anime-clouds {
+        animation-duration: 44s;
+      }
+
+      .stage-card[data-slot].is-visible {
+        animation-duration: 12s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight static SVG paper-grain texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 1990s Anime Rough Layout / Genga Sheet Container -->
+  <div class="genga-sheet">
+    <!-- Top Cream Paper Margin -->
+    <header class="sheet-top-margin">
+      <span id="seq-stamp" class="margin-stamp" aria-live="polite">SEQ-01_SC-03_CUT-12</span>
+    </header>
+
+    <!-- Main Inked Layout Frame -->
+    <div id="layout-stage" class="layout-stage">
+      <!-- LAYER 0 (Far BG, slow drift): 90s Anime Window + Cityscape + Elevated Train -->
+      <div id="plane-bg" class="parallax-plane plane-bg" aria-hidden="true">
+        <!-- Optional: drop a ./bg-layout.webp image here to layer custom artwork over the SVG -->
+        <!-- Crisp inline 1990s monochrome pencil studio window & cityscape -->
+        <svg class="bg-anime-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <clipPath id="windowClip">
+              <rect x="252" y="50" width="926" height="513" />
+            </clipPath>
+            <pattern id="pencilHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#44403a" stroke-opacity="0.16" stroke-width="1" />
+            </pattern>
+            <pattern id="windowGrid" width="14" height="16" patternUnits="userSpaceOnUse">
+              <rect x="2" y="2" width="8" height="10" fill="none" stroke="#44403a" stroke-opacity="0.22" stroke-width="0.9" />
+            </pattern>
+          </defs>
+
+          <!-- Studio wall shading left & right of window -->
+          <rect x="0" y="0" width="235" height="820" fill="url(#pencilHatch)" />
+          <rect x="1195" y="0" width="245" height="820" fill="url(#pencilHatch)" />
+
+          <!-- Large Studio Window Frame -->
+          <rect x="235" y="34" width="960" height="545" fill="#f3efe5" stroke="#1a1917" stroke-width="3" />
+          <rect x="252" y="50" width="926" height="513" fill="#f6f3ea" stroke="#44403a" stroke-width="1.6" />
+
+          <!-- Soft anime clouds drifting slowly across window sky -->
+          <g clip-path="url(#windowClip)">
+            <g class="anime-clouds">
+              <path d="M310 155 Q340 120 385 135 Q418 110 458 140 Q482 142 485 160 L300 160 Z" fill="#eae4d5" stroke="#706a60" stroke-opacity="0.45" stroke-width="1" />
+              <path d="M895 145 Q930 112 975 128 Q1010 106 1052 135 Q1074 138 1080 152 L886 152 Z" fill="#eae4d5" stroke="#706a60" stroke-opacity="0.45" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- Far Cityscape Skyline Towers (monochrome pencil linework) -->
+          <g stroke="#44403a" stroke-width="1.35" stroke-opacity="0.62">
+            <!-- Left towers -->
+            <rect x="280" y="210" width="76" height="340" fill="#e9e3d4" />
+            <rect x="286" y="220" width="64" height="290" fill="url(#windowGrid)" stroke="none" />
+            <line x1="318" y1="162" x2="318" y2="210" />
+
+            <rect x="372" y="160" width="96" height="390" fill="#ede7d9" />
+            <rect x="380" y="175" width="80" height="335" fill="url(#windowGrid)" stroke="none" />
+            <rect x="394" y="140" width="52" height="20" fill="#e3dccb" />
+
+            <!-- Center tall office towers -->
+            <rect x="520" y="112" width="126" height="440" fill="#e5dfd0" />
+            <rect x="530" y="128" width="106" height="370" fill="url(#windowGrid)" stroke="none" />
+            <rect x="554" y="88" width="58" height="24" fill="#ddd6c4" />
+            <line x1="583" y1="58" x2="583" y2="88" />
+
+            <rect x="666" y="205" width="84" height="345" fill="#eee9dc" />
+            <rect x="674" y="218" width="68" height="295" fill="url(#windowGrid)" stroke="none" />
+
+            <rect x="768" y="102" width="118" height="448" fill="#e7e1d2" />
+            <rect x="778" y="118" width="98" height="385" fill="url(#windowGrid)" stroke="none" />
+            <polygon points="790,102 827,74 864,102" fill="#dfd8c7" />
+            <line x1="827" y1="52" x2="827" y2="74" />
+
+            <!-- Right towers & palm billboard -->
+            <rect x="912" y="180" width="92" height="370" fill="#ebe6d8" />
+            <rect x="920" y="192" width="76" height="315" fill="url(#windowGrid)" stroke="none" />
+            <rect x="1024" y="126" width="120" height="424" fill="#e4decf" />
+            <rect x="1034" y="142" width="100" height="360" fill="url(#windowGrid)" stroke="none" />
+          </g>
+
+          <!-- Tropical palm silhouettes peeking beside buildings -->
+          <g fill="none" stroke="#44403a" stroke-opacity="0.52" stroke-width="1.4">
+            <path d="M356 445 Q350 405 344 378" />
+            <path d="M344 378 Q322 365 304 376 M344 378 Q328 352 315 352 M344 378 Q364 358 378 368 M344 378 Q366 376 378 392" />
+            <path d="M1076 335 Q1068 292 1062 260" />
+            <path d="M1062 260 Q1038 248 1020 262 M1062 260 Q1048 232 1034 234 M1062 260 Q1084 242 1102 254" />
+          </g>
+
+          <!-- Elevated 90s Commuter Train + Viaduct Track -->
+          <g stroke="#1a1917" stroke-opacity="0.65">
+            <!-- Viaduct bridge deck & pillars -->
+            <rect x="252" y="470" width="926" height="14" fill="#dfd9c9" stroke-width="1.4" />
+            <rect x="252" y="484" width="926" height="9" fill="#d4cdbc" stroke-width="1.1" />
+            <rect x="330" y="493" width="24" height="72" fill="#e2dccb" stroke-width="1.2" />
+            <rect x="615" y="493" width="24" height="72" fill="#e2dccb" stroke-width="1.2" />
+            <rect x="900" y="493" width="24" height="72" fill="#e2dccb" stroke-width="1.2" />
+            <!-- Elevated train cars gliding smoothly across viaduct inside window -->
+            <g clip-path="url(#windowClip)">
+              <g class="anime-train">
+                <g fill="#f5f1e6" stroke-width="1.4">
+                  <rect x="442" y="434" width="124" height="35" rx="4" />
+                  <rect x="572" y="434" width="124" height="35" rx="3" />
+                  <rect x="702" y="434" width="124" height="35" rx="4" />
+                </g>
+                <!-- Train windows & stripe -->
+                <g fill="#706a60" fill-opacity="0.35" stroke="none">
+                  <rect x="454" y="441" width="18" height="12" /><rect x="478" y="441" width="18" height="12" /><rect x="502" y="441" width="18" height="12" /><rect x="526" y="441" width="24" height="12" />
+                  <rect x="584" y="441" width="18" height="12" /><rect x="608" y="441" width="18" height="12" /><rect x="632" y="441" width="18" height="12" /><rect x="656" y="441" width="24" height="12" />
+                  <rect x="714" y="441" width="18" height="12" /><rect x="738" y="441" width="18" height="12" /><rect x="762" y="441" width="18" height="12" /><rect x="786" y="441" width="26" height="12" />
+                </g>
+                <line x1="444" y1="458" x2="824" y2="458" stroke="#c92a2a" stroke-opacity="0.55" stroke-width="2" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Window mullion center bar -->
+          <line x1="715" y1="50" x2="715" y2="563" stroke="#44403a" stroke-opacity="0.35" stroke-width="2" />
+
+          <!-- Subtle Studio Desk Horizon Line & Perspective Sketch Lines -->
+          <polygon points="0,580 1440,580 1440,820 0,820" fill="#e6e0d1" fill-opacity="0.88" />
+          <line x1="0" y1="580" x2="1440" y2="580" stroke="#1a1917" stroke-opacity="0.55" stroke-width="1.8" />
+          <line x1="170" y1="580" x2="70" y2="820" stroke="#44403a" stroke-opacity="0.28" stroke-width="1.2" />
+          <line x1="1270" y1="580" x2="1370" y2="820" stroke="#44403a" stroke-opacity="0.28" stroke-width="1.2" />
+
+          <!-- Left & Right Studio Desk Silhouettes (subtle monochrome pencil props) -->
+          <g fill="none" stroke="#1a1917" stroke-opacity="0.36" stroke-width="1.5">
+            <!-- Left desk coffee mug & sketchbook -->
+            <rect x="44" y="642" width="44" height="54" rx="4" fill="#efeae0" />
+            <path d="M88 652 C102 652 102 682 88 682" />
+            <!-- Right shelf binders -->
+            <rect x="1282" y="458" width="132" height="122" fill="#e4decf" />
+            <line x1="1312" y1="458" x2="1312" y2="580" />
+            <line x1="1344" y1="458" x2="1344" y2="580" />
+            <line x1="1378" y1="458" x2="1378" y2="580" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inner Red Camera-Safe Field Guide & Layer Mark 'A' -->
+      <div class="camera-safe-guide" aria-hidden="true">
+        <span class="guide-tick tl"></span>
+        <span class="guide-tick tr"></span>
+        <span class="guide-tick bl"></span>
+        <span class="guide-tick br"></span>
+      </div>
+      <span class="layer-mark-a" aria-hidden="true">A</span>
+
+      <!-- LAYER 2 (Foreground, slightly faster drift): Drafting Callouts & Pan Arrows -->
+      <div id="plane-fg" class="parallax-plane plane-fg" aria-hidden="true">
+        <!-- BG + crossed diagonal pan arrows (top-left inside window) -->
+        <div class="callout-bg">
+          <svg width="68" height="36" viewBox="0 0 68 36" fill="none">
+            <line x1="6" y1="18" x2="62" y2="10" stroke="#1a1917" stroke-width="1.2" />
+            <line x1="12" y1="6" x2="54" y2="30" stroke="#1a1917" stroke-width="1.2" />
+            <polyline points="12,13 6,18 13,22" stroke="#1a1917" stroke-width="1.2" />
+            <polyline points="48,31 54,30 51,24" stroke="#1a1917" stroke-width="1.2" />
+            <polyline points="18,5 12,6 14,12" stroke="#1a1917" stroke-width="1.2" />
+          </svg>
+          <span>BG</span>
+        </div>
+
+        <!-- Lower-left CAMERA B pointer arrow -->
+        <div class="callout-cam-left">
+          <span>CAMERA<br />B</span>
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="none">
+            <path d="M2 7 L14 7 L14 2 L24 10 L14 18 L14 13 L2 13 Z" fill="#f0ece1" stroke="#1a1917" stroke-width="1.3" />
+          </svg>
+        </div>
+
+        <!-- Lower-right CAMERA B callout -->
+        <div class="callout-cam-right">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 14 L8 3 M4 7 L8 2 L12 7" stroke="#1a1917" stroke-width="1.3" />
+          </svg>
+          <span>CAMERA</span>
+          <span>B</span>
+        </div>
+
+        <!-- Curved sketch arrow pointing toward active stage card -->
+        <svg id="sketch-pointer" class="sketch-pointer" viewBox="0 0 56 28" fill="none">
+          <path d="M52 18 Q30 6 8 14" stroke="#1a1917" stroke-width="1.6" stroke-linecap="round" />
+          <polyline points="14,9 7,14 15,18" stroke="#1a1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- LAYER 1 (Midground): Interactive Brand/Filter Strip, 3 Stage Cards & Desk Sheets -->
+      <main class="stage-content">
+        <!-- Top Identity & Filter Bar -->
+        <div class="hud-top-row">
+          <a href="#top" class="brand-pill" aria-label="Gunsatsu Studio — Lizandro V. Mamusog">
+            <img class="brand-lockup" src="./logo-lockup.png" alt="Gunsatsu Studio logo" />
+            <div class="brand-meta">
+              <span class="brand-title">LIZANDRO V. MAMUSOG</span>
+              <span class="brand-sub">WEB &middot; AI FILM &middot; AI VISUALS &middot; MOBILE</span>
+            </div>
+          </a>
+
+          <nav id="filter-strip" class="filter-strip" aria-label="Filter stage panels"></nav>
+        </div>
+
+        <!-- 3 Floating Framed Anime Storyboard Stage Cards -->
+        <div id="plane-mid" class="cards-stage-wrap">
+          <section id="stage-cards" class="stage-cards" aria-label="Featured stages"></section>
+        </div>
+
+        <!-- Animated 1990s Anime Coding Character & Dual-Screen Workstation -->
+        <div id="plane-coder" class="coder-hero-wrap" aria-hidden="true">
+          <svg class="anime-coder-svg" viewBox="0 0 920 340" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <pattern id="coderHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#1a1917" stroke-opacity="0.16" stroke-width="1" />
+              </pattern>
+              <pattern id="hairHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                <line x1="0" y1="0" x2="0" y2="4" stroke="#1a1917" stroke-opacity="0.28" stroke-width="1.2" />
+              </pattern>
+            </defs>
+            <polygon points="40,262 880,262 910,340 10,340" fill="#e7e1d2" fill-opacity="0.92" stroke="#1a1917" stroke-width="1.8" />
+            <line x1="170" y1="262" x2="110" y2="340" stroke="#44403a" stroke-opacity="0.25" stroke-width="1.1" />
+            <line x1="740" y1="262" x2="800" y2="340" stroke="#44403a" stroke-opacity="0.25" stroke-width="1.1" />
+            <g class="desk-monitor">
+              <path d="M275 268 C295 292 332 294 358 272" fill="none" stroke="#1a1917" stroke-width="1.7" />
+              <path d="M262 270 C282 302 325 304 368 282" fill="none" stroke="#44403a" stroke-width="1.2" />
+              <polygon points="222,272 288,266 296,282 214,288" fill="#d9d3c3" stroke="#1a1917" stroke-width="1.6" />
+              <polygon points="244,234 268,232 272,272 240,275" fill="#cbc4b2" stroke="#1a1917" stroke-width="1.6" />
+              <polygon points="154,104 328,118 334,242 166,260" fill="#dcd6c6" stroke="#1a1917" stroke-width="2.2" />
+              <polygon points="146,108 154,104 166,260 156,256" fill="#bdb6a4" stroke="#1a1917" stroke-width="1.8" />
+              <polygon points="164,116 320,128 325,233 175,248" fill="#1d1c1a" stroke="#1a1917" stroke-width="1.5" />
+              <g transform="skewY(4.2)">
+                <rect x="174" y="109" width="138" height="10" fill="#2c2a26" />
+                <circle cx="180" cy="114" r="2" fill="#c92a2a" /><circle cx="187" cy="114" r="2" fill="#8f897e" /><circle cx="194" cy="114" r="2" fill="#8f897e" />
+                <rect x="174" y="121" width="18" height="103" fill="#24221f" />
+                <g class="code-lines">
+                  <rect class="code-line cl-1" x="198" y="127" width="66" height="4.5" rx="1" fill="#c92a2a" />
+                  <rect class="code-line cl-2" x="206" y="138" width="94" height="4.5" rx="1" fill="#e8e2d3" />
+                  <rect class="code-line cl-3" x="206" y="149" width="76" height="4.5" rx="1" fill="#a69f92" />
+                  <rect class="code-line cl-4" x="214" y="160" width="84" height="4.5" rx="1" fill="#f2eee3" />
+                  <rect class="code-line cl-5" x="214" y="171" width="58" height="4.5" rx="1" fill="#c92a2a" />
+                  <rect class="code-line cl-6" x="206" y="182" width="92" height="4.5" rx="1" fill="#d8d2c5" />
+                  <rect class="code-line cl-7" x="198" y="193" width="62" height="4.5" rx="1" fill="#f2eee3" />
+                  <rect class="code-cursor" x="264" y="192" width="6" height="6.5" fill="#c92a2a" />
+                </g>
+                <rect x="242" y="198" width="68" height="24" fill="#141311" stroke="#706a60" stroke-width="0.9" />
+                <line x1="248" y1="206" x2="292" y2="206" stroke="#c92a2a" stroke-width="1.6" />
+                <line x1="248" y1="213" x2="282" y2="213" stroke="#d8d2c5" stroke-width="1.2" />
+              </g>
+            </g>
+            <g class="desk-props">
+              <polygon points="104,284 198,274 222,306 122,318" fill="#f6f2e8" stroke="#1a1917" stroke-width="1.4" />
+              <line x1="122" y1="292" x2="184" y2="286" stroke="#706a60" stroke-width="1" /><line x1="128" y1="301" x2="192" y2="295" stroke="#706a60" stroke-width="1" />
+              <polygon points="396,294 494,290 518,324 416,328" fill="#f6f2e8" stroke="#1a1917" stroke-width="1.4" />
+              <line x1="414" y1="304" x2="482" y2="301" stroke="#706a60" stroke-width="1" /><line x1="420" y1="313" x2="490" y2="310" stroke="#706a60" stroke-width="1" />
+              <g transform="translate(318, 258)">
+                <path class="mug-steam ms-1" d="M12 -4 Q6 -14 13 -24 Q19 -34 12 -44" fill="none" stroke="#706a60" stroke-width="1.3" stroke-linecap="round" />
+                <path class="mug-steam ms-2" d="M24 -2 Q30 -12 23 -22 Q17 -32 24 -42" fill="none" stroke="#706a60" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M36 10 C47 10 47 32 36 32" fill="none" stroke="#1a1917" stroke-width="2.2" />
+                <rect x="2" y="2" width="34" height="40" rx="4" fill="#f2eee3" stroke="#1a1917" stroke-width="1.8" />
+                <ellipse cx="19" cy="3" rx="17" ry="4.5" fill="#d8d1c0" stroke="#1a1917" stroke-width="1.5" />
+                <ellipse cx="19" cy="4" rx="12" ry="2.6" fill="#44403a" />
+              </g>
+            </g>
+            <g class="desk-laptop">
+              <polygon points="348,176 410,162 456,266 392,282" fill="#e5dfd0" stroke="#1a1917" stroke-width="2" />
+              <polygon points="357,183 406,172 446,260 398,272" fill="#232220" stroke="#1a1917" stroke-width="1.2" />
+              <g class="laptop-screen-glow">
+                <line x1="368" y1="196" x2="404" y2="188" stroke="#f2eee3" stroke-width="2" />
+                <line x1="373" y1="208" x2="414" y2="198" stroke="#c92a2a" stroke-width="2" />
+                <line x1="379" y1="220" x2="418" y2="210" stroke="#c8c2b4" stroke-width="1.6" />
+                <line x1="384" y1="232" x2="426" y2="222" stroke="#f2eee3" stroke-width="1.8" />
+                <line x1="390" y1="244" x2="422" y2="236" stroke="#a69f92" stroke-width="1.5" />
+              </g>
+              <polygon points="392,282 456,266 566,274 516,294" fill="#d9d3c3" stroke="#1a1917" stroke-width="2" />
+              <polygon points="392,282 516,294 516,300 392,288" fill="#bfb8a6" stroke="#1a1917" stroke-width="1.6" />
+              <line x1="422" y1="278" x2="528" y2="286" stroke="#44403a" stroke-width="1.1" stroke-dasharray="6 4" />
+              <line x1="436" y1="273" x2="538" y2="280" stroke="#44403a" stroke-width="1.1" stroke-dasharray="6 4" />
+              <g class="type-spark" stroke="#c92a2a" stroke-width="1.4" stroke-linecap="round">
+                <line x1="458" y1="252" x2="452" y2="242" /><line x1="472" y1="248" x2="472" y2="238" /><line x1="486" y1="253" x2="493" y2="244" />
+              </g>
+            </g>
+            <g class="studio-chair">
+              <path d="M718 148 C760 152 778 190 774 268 L764 338 L664 338 L686 218 C692 178 702 150 718 148 Z" fill="#d6cfc0" stroke="#1a1917" stroke-width="2.2" />
+              <path d="M726 164 C754 170 764 202 760 274 L752 336" fill="none" stroke="#44403a" stroke-width="1.4" />
+              <path d="M714 152 C746 158 762 192 758 268 L748 336 L678 336 L696 220 Z" fill="url(#coderHatch)" />
+            </g>
+            <g class="anime-dev">
+              <g class="dev-arm-left">
+                <path d="M598 188 L560 246 L484 252 C472 252 466 258 466 264 L502 268 L578 266 L622 216 Z" fill="#ebe5d7" stroke="#1a1917" stroke-width="1.9" stroke-linejoin="round" />
+                <path d="M466 264 C462 268 466 273 476 272 L496 269" fill="#f5f1e6" stroke="#1a1917" stroke-width="1.6" />
+              </g>
+              <g class="dev-torso">
+                <path d="M622 126 C648 118 678 134 696 168 C714 206 720 264 712 338 L578 338 C584 282 590 236 602 184 C606 162 612 140 622 126 Z" fill="#f4f0e4" stroke="#1a1917" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M656 132 C682 146 700 186 706 252 L704 338 L644 338 C654 274 658 214 650 162 Z" fill="url(#coderHatch)" />
+                <path d="M624 196 Q642 222 630 256 M670 218 Q684 252 676 290" fill="none" stroke="#44403a" stroke-width="1.3" />
+                <path d="M614 128 L636 106 L654 120 L632 144 Z" fill="#f8f5ec" stroke="#1a1917" stroke-width="1.9" stroke-linejoin="round" />
+                <path d="M616 144 L604 176" fill="none" stroke="#1a1917" stroke-width="1.5" />
+                <path d="M594 114 L600 144 L628 134 L636 108 Z" fill="#f3eee2" stroke="#1a1917" stroke-width="1.8" />
+                <g class="dev-head">
+                  <path d="M558 58 C556 76 556 84 550 96 C548 100 552 103 558 104 C558 110 560 116 562 122 C565 130 574 134 588 130 C606 125 620 112 626 92 C630 74 622 52 598 46 C576 42 560 48 558 58 Z" fill="#f7f3e8" stroke="#1a1917" stroke-width="2.1" stroke-linejoin="round" />
+                  <path d="M559 114 Q565 114 570 112" fill="none" stroke="#1a1917" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M557 78 L575 76" fill="none" stroke="#1a1917" stroke-width="2.1" stroke-linecap="round" />
+                  <g class="dev-eye">
+                    <ellipse cx="566" cy="87" rx="5.2" ry="4.4" fill="#ffffff" stroke="#1a1917" stroke-width="1.4" />
+                    <circle cx="564.5" cy="87" r="2.7" fill="#1a1917" /><circle cx="563.5" cy="85.8" r="0.9" fill="#ffffff" />
+                    <rect class="dev-eyelid" x="559" y="81" width="14" height="12" fill="#f7f3e8" />
+                  </g>
+                  <path d="M604 82 C614 78 618 92 612 103 C608 108 601 106 600 100" fill="#f4efe2" stroke="#1a1917" stroke-width="1.7" />
+                  <circle cx="606" cy="103" r="1.4" fill="#1a1917" />
+                  <path d="M556 72 L542 74 L552 60 L536 58 L552 44 C562 28 584 20 606 24 L602 16 L622 26 C644 34 658 56 654 84 C652 96 644 106 634 114 L634 100 C626 106 620 108 616 106 C622 92 622 80 612 74 L604 82 L598 70 L586 80 L582 64 L568 74 L564 62 Z" fill="#3e3b36" stroke="#1a1917" stroke-width="2.1" stroke-linejoin="round" />
+                  <path d="M562 48 Q588 30 618 38 M574 56 Q604 42 632 56 M614 48 Q640 60 642 86" fill="none" stroke="#f0ece1" stroke-opacity="0.45" stroke-width="1.4" />
+                  <path d="M558 52 C578 32 612 28 638 48 C648 64 646 86 636 102" fill="url(#hairHatch)" />
+                </g>
+                <path d="M622 152 C644 148 666 164 674 200 L666 238 L610 232 L612 184 Z" fill="#f7f3e8" stroke="#1a1917" stroke-width="2.1" stroke-linejoin="round" />
+              </g>
+              <g class="dev-arm-right">
+                <path d="M614 226 L658 232 L646 276 C642 288 632 294 616 294 L502 282 L472 282 C464 282 462 274 470 268 L508 262 L606 266 Z" fill="#f6f2e8" stroke="#1a1917" stroke-width="2.1" stroke-linejoin="round" />
+                <path d="M472 268 L458 273 C454 276 458 282 466 281 L486 280" fill="#f7f3e8" stroke="#1a1917" stroke-width="1.7" />
+              </g>
+              <path d="M648 310 C674 300 726 300 756 312 C762 316 760 326 748 326 L652 324 C642 322 642 314 648 310 Z" fill="#c9c2b0" stroke="#1a1917" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Lower Desk Drafting Sheets: Owner Info + Tech Stack -->
+        <section class="desk-sheets" aria-label="About Lizandro V. Mamusog and Tech Stack">
+          <div class="drafting-note">
+            <div class="note-header">
+              <span class="note-title">[what i do &amp; projects]</span>
+              <span class="note-disciplines">WEB &middot; AI FILM &middot; AI VISUALS &middot; MOBILE</span>
+            </div>
+            <p class="note-tagline">
+              I create immersive and engaging interactive experiences for the web.
+            </p>
+            <p class="note-desc">
+              Custom websites and web applications, plus automated review links and QR codes that
+              help local shops capture more customer feedback.
+            </p>
+            <div class="connect-row">
+              <a class="connect-btn" href="mailto:mamusoglizandro@gmail.com">
+                <span>Mail</span>
+                <span class="arrow" aria-hidden="true">-&gt;</span>
+                <span>mamusoglizandro@gmail.com</span>
+              </a>
+              <a class="connect-btn" href="tel:+639954218718">
+                <span>Call</span>
+                <span class="arrow" aria-hidden="true">-&gt;</span>
+                <span>09954218718</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="drafting-note">
+            <div class="note-header">
+              <span class="note-title">[history / stack]</span>
+              <div id="stack-tabs" class="stack-tabs" role="tablist" aria-label="Filter stack groups">
+                <button type="button" class="stack-tab is-active" data-stack="all" role="tab" aria-selected="true">ALL</button>
+                <button type="button" class="stack-tab" data-stack="lang" role="tab" aria-selected="false">LANG</button>
+                <button type="button" class="stack-tab" data-stack="data" role="tab" aria-selected="false">DATA</button>
+                <button type="button" class="stack-tab" data-stack="ai" role="tab" aria-selected="false">AI</button>
+              </div>
+            </div>
+
+            <div id="stack-grid" class="stack-grid">
+              <div class="stack-group" data-group="lang">
+                <span class="stack-cat">Lang &amp; FW:</span>
+                <span class="stack-chip">Java</span>
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">C#</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">JavaScript</span>
+                <span class="stack-chip">Next.js</span>
+                <span class="stack-chip">React</span>
+                <span class="stack-chip">FastAPI</span>
+                <span class="stack-chip">Django</span>
+                <span class="stack-chip">Tailwind</span>
+                <span class="stack-chip">Framer Motion</span>
+              </div>
+
+              <div class="stack-group" data-group="data">
+                <span class="stack-cat">Data &amp; Ops:</span>
+                <span class="stack-chip">PostgreSQL</span>
+                <span class="stack-chip">MySQL</span>
+                <span class="stack-chip">Prisma</span>
+                <span class="stack-chip">Redis</span>
+                <span class="stack-chip">Supabase</span>
+                <span class="stack-chip">Git</span>
+                <span class="stack-chip">Postman</span>
+                <span class="stack-chip">Docker</span>
+                <span class="stack-chip">Vercel</span>
+                <span class="stack-chip">Render</span>
+              </div>
+
+              <div class="stack-group" data-group="ai">
+                <span class="stack-cat">AI Dev:</span>
+                <span class="stack-chip">Claude</span>
+                <span class="stack-chip">Gemini</span>
+                <span class="stack-chip">Codex</span>
+                <span class="stack-chip">Copilot</span>
+                <span class="stack-chip">Antigravity</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Fixed Bottom Production Slate Bar -->
+    <footer class="slate-bar" aria-label="Production slate">
+      <div class="slate-left">
+        <img class="slate-logo-icon" src="./logo-icon.png" alt="Gunsatsu Studio logo" />
+        <div class="slate-brand-stack">
+          <span class="slate-brand">GUNSETSU</span>
+          <span class="slate-name">LIZANDRO V. MAMUSOG</span>
+        </div>
+      </div>
+      <div class="slate-right">
+        <a href="tel:+639954218718">09954218718</a>
+        <span aria-hidden="true">&middot;</span>
+        <span>OPEN FOR WORK</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>2026</span>
+        <img class="slate-crest" src="./logo-icon.png" alt="Gunsatsu Studio crest" />
+      </div>
+    </footer>
+
+    <!-- Authentic Animation-Cel Registration Peg Holes -->
+    <div class="peg-holes" aria-hidden="true">
+      <span class="peg-slot"></span>
+      <span class="peg-circle"></span>
+      <span class="peg-slot"></span>
+    </div>
+  </div>
+
+  <!-- Storyboard Detail Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="modal-kicker" class="modal-kicker">SEQ-01_SC-03_CUT-12</div>
+          <h2 id="modal-title" class="modal-title">STAGE 01 · REVIEW &amp; QR KIT</h2>
+        </div>
+        <button id="modal-close" type="button" class="modal-close" aria-label="Close modal">[&times; CLOSE]</button>
+      </div>
+
+      <div id="modal-art" class="modal-art"></div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-label">[deliverables &amp; scope]</div>
+          <p id="modal-desc" class="modal-text"></p>
+          <ul id="modal-list" class="modal-list"></ul>
+        </div>
+        <div>
+          <div class="modal-label">[package &amp; stack]</div>
+          <div id="modal-chips" class="card-tags" style="margin-bottom: 12px;"></div>
+          <div class="modal-label">[production note]</div>
+          <p id="modal-note" class="modal-text"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span class="modal-brand-badge">
+          <img class="modal-brand-logo" src="./logo-lockup.png" alt="Gunsatsu Studio" />
+          <span id="modal-foot-label" class="note-disciplines">GUNSETSU / ROUGH LAYOUT</span>
+        </span>
+        <div class="modal-actions">
+          <a class="modal-cta secondary" href="tel:+639954218718">Call 09954218718</a>
+          <a id="modal-mail-cta" class="modal-cta" href="mailto:mamusoglizandro@gmail.com">Inquire via Email -&gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. PORTFOLIO DATA — LIZANDRO V. MAMUSOG (GUNSETSU)
+         ======================================================================= */
+      const FILTER_TAGS = [
+        'All',
+        'Web',
+        'Web Apps',
+        'AI Film',
+        'AI Visuals',
+        'Mobile',
+        'Reviews & QR',
+      ];
+
+      /**
+       * Hand-drawn 1990s anime rough-layout SVG panel artwork for each stage card.
+       * Zero external image dependencies, crisp at any DPR, zero GPU overhead.
+       */
+      function renderPanelArt(kind) {
+        if (kind === 'stage-qr') {
+          return (
+            '<svg viewBox="0 0 360 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            '<rect width="360" height="205" fill="#eee9dc"/>' +
+            '<g stroke="#44403a" stroke-opacity="0.16" stroke-width="0.8">' +
+            '<line x1="0" y1="52" x2="360" y2="52"/><line x1="0" y1="104" x2="360" y2="104"/><line x1="0" y1="156" x2="360" y2="156"/>' +
+            '<line x1="90" y1="0" x2="90" y2="205"/><line x1="180" y1="0" x2="180" y2="205"/><line x1="270" y1="0" x2="270" y2="205"/>' +
+            '</g>' +
+            /* Shop counter & QR table tent */
+            '<rect x="24" y="138" width="312" height="67" fill="#dfd9c9" stroke="#1a1917" stroke-width="1.4"/>' +
+            '<polygon points="50,42 152,42 162,158 40,158" fill="#f7f4eb" stroke="#1a1917" stroke-width="1.6"/>' +
+            '<rect x="64" y="56" width="74" height="74" fill="#ffffff" stroke="#1a1917" stroke-width="1.4"/>' +
+            '<rect x="72" y="64" width="18" height="18" fill="none" stroke="#1a1917" stroke-width="2"/>' +
+            '<rect x="77" y="69" width="8" height="8" fill="#1a1917"/>' +
+            '<rect x="112" y="64" width="18" height="18" fill="none" stroke="#1a1917" stroke-width="2"/>' +
+            '<rect x="117" y="69" width="8" height="8" fill="#1a1917"/>' +
+            '<rect x="72" y="104" width="18" height="18" fill="none" stroke="#1a1917" stroke-width="2"/>' +
+            '<rect x="77" y="109" width="8" height="8" fill="#1a1917"/>' +
+            '<path d="M96 66h10v10H96zM96 86h16v10H96zM112 104h16v14h-16zM96 106h10v12H96z" fill="#1a1917"/>' +
+            '<line x1="60" y1="94" x2="142" y2="94" stroke="#c92a2a" stroke-width="1.6" stroke-dasharray="4 2"/>' +
+            /* Arrow to mobile review screen */
+            '<path d="M170 96 L204 96" stroke="#c92a2a" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+            '<polygon points="204,91 214,96 204,101" fill="#c92a2a"/>' +
+            /* Hand holding smartphone with 5-star review card */
+            '<rect x="224" y="28" width="98" height="148" rx="10" fill="#f7f4eb" stroke="#1a1917" stroke-width="1.8"/>' +
+            '<rect x="234" y="44" width="78" height="114" fill="#ffffff" stroke="#44403a" stroke-width="1.1"/>' +
+            '<text x="273" y="62" text-anchor="middle" font-family="Arial Narrow, sans-serif" font-size="9" font-weight="700" fill="#1a1917">LOCAL SHOP REVIEW</text>' +
+            '<g fill="#c92a2a" transform="translate(240,74)">' +
+            '<polygon points="6,0 7.6,4 12,4.4 8.6,7.2 9.6,11.4 6,9 2.4,11.4 3.4,7.2 0,4.4 4.4,4"/>' +
+            '<polygon points="20,0 21.6,4 26,4.4 22.6,7.2 23.6,11.4 20,9 16.4,11.4 17.4,7.2 14,4.4 18.4,4"/>' +
+            '<polygon points="34,0 35.6,4 40,4.4 36.6,7.2 37.6,11.4 34,9 30.4,11.4 31.4,7.2 28,4.4 32.4,4"/>' +
+            '<polygon points="48,0 49.6,4 54,4.4 50.6,7.2 51.6,11.4 48,9 44.4,11.4 45.4,7.2 42,4.4 46.4,4"/>' +
+            '<polygon points="62,0 63.6,4 68,4.4 64.6,7.2 65.6,11.4 62,9 58.4,11.4 59.4,7.2 56,4.4 60.4,4"/>' +
+            '</g>' +
+            '<line x1="244" y1="102" x2="302" y2="102" stroke="#44403a" stroke-width="1.2"/>' +
+            '<line x1="244" y1="112" x2="290" y2="112" stroke="#706a60" stroke-width="1.1"/>' +
+            '<rect x="244" y="126" width="58" height="18" fill="#1a1917"/>' +
+            '<text x="273" y="138" text-anchor="middle" font-family="SF Mono, monospace" font-size="8" fill="#f2eee3">POST NOW</text>' +
+            '</svg>'
+          );
+        }
+
+        if (kind === 'stage-site') {
+          return (
+            '<svg viewBox="0 0 360 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            '<rect width="360" height="205" fill="#eee9dc"/>' +
+            /* Isometric circuit lines radiating from center cube/web node */
+            '<g stroke="#44403a" stroke-opacity="0.45" stroke-width="1.2" fill="none">' +
+            '<polyline points="30,130 92,130 124,108"/>' +
+            '<polyline points="42,162 110,162 140,140"/>' +
+            '<polyline points="330,126 268,126 236,108"/>' +
+            '<polyline points="318,164 252,164 222,140"/>' +
+            '<polyline points="68,62 116,62 138,80"/>' +
+            '<polyline points="294,62 246,62 224,80"/>' +
+            '</g>' +
+            /* Isometric 3D drafted website + review booster cube */
+            '<polygon points="180,26 258,64 180,102 102,64" fill="#f8f5ec" stroke="#1a1917" stroke-width="1.7"/>' +
+            '<polygon points="102,64 180,102 180,180 102,142" fill="#e8e2d3" stroke="#1a1917" stroke-width="1.7"/>' +
+            '<polygon points="258,64 180,102 180,180 258,142" fill="#dcd5c4" stroke="#1a1917" stroke-width="1.7"/>' +
+            /* Wireframe browser window etched on top face */
+            '<polygon points="180,40 232,65 180,90 128,65" fill="none" stroke="#c92a2a" stroke-width="1.2" stroke-dasharray="4 2"/>' +
+            /* Left face: shop page lines */
+            '<line x1="116" y1="90" x2="164" y2="114" stroke="#1a1917" stroke-width="1.6"/>' +
+            '<line x1="116" y1="106" x2="156" y2="126" stroke="#44403a" stroke-width="1.2"/>' +
+            '<line x1="116" y1="120" x2="152" y2="138" stroke="#44403a" stroke-width="1.2"/>' +
+            /* Right face: QR + booster meter */
+            '<rect x="196" y="106" width="44" height="36" transform="skewY(-26) translate(0, 102)" fill="#f7f4eb" stroke="#1a1917" stroke-width="1.2"/>' +
+            '<circle cx="180" cy="64" r="6" fill="#c92a2a"/>' +
+            '<text x="14" y="194" text-anchor="start" font-family="Arial Narrow, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#44403a">STOREFRONT + REVIEW BOOSTER</text>' +
+            '</svg>'
+          );
+        }
+
+        return (
+          '<svg viewBox="0 0 360 205" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<rect width="360" height="205" fill="#1e1d1b"/>' +
+          /* Dark anime monitor UI panel like Stage 03 reference */
+          '<rect x="12" y="12" width="336" height="181" rx="4" fill="#252421" stroke="#706a60" stroke-width="1"/>' +
+          /* Sidebar + Interactive Web App / AI Film Timeline panels */
+          '<rect x="24" y="24" width="66" height="156" fill="#1a1917" stroke="#706a60" stroke-width="1"/>' +
+          '<line x1="34" y1="42" x2="78" y2="42" stroke="#f2eee3" stroke-width="1.4"/>' +
+          '<line x1="34" y1="58" x2="70" y2="58" stroke="#9e988c" stroke-width="1.1"/>' +
+          '<line x1="34" y1="72" x2="74" y2="72" stroke="#9e988c" stroke-width="1.1"/>' +
+          '<line x1="34" y1="86" x2="66" y2="86" stroke="#c92a2a" stroke-width="1.4"/>' +
+          /* Center chart & cinema viewport */
+          '<rect x="102" y="24" width="144" height="92" fill="#1b1a18" stroke="#a69f92" stroke-width="1.2"/>' +
+          '<polyline points="114,96 142,74 168,84 202,46 234,62" fill="none" stroke="#f2eee3" stroke-width="1.8"/>' +
+          '<circle cx="202" cy="46" r="4" fill="#c92a2a"/>' +
+          /* Right AI node/lens widget */
+          '<rect x="256" y="24" width="80" height="92" fill="#1b1a18" stroke="#a69f92" stroke-width="1.2"/>' +
+          '<circle cx="296" cy="70" r="22" fill="none" stroke="#f2eee3" stroke-width="1.3"/>' +
+          '<circle cx="296" cy="70" r="9" fill="none" stroke="#c92a2a" stroke-width="1.5"/>' +
+          /* Bottom AI film timeline strip */
+          '<rect x="102" y="126" width="234" height="54" fill="#181715" stroke="#706a60" stroke-width="1.1"/>' +
+          '<rect x="114" y="138" width="58" height="14" fill="#3a3731" stroke="#f2eee3" stroke-width="0.9"/>' +
+          '<rect x="180" y="138" width="82" height="14" fill="#c92a2a" fill-opacity="0.75"/>' +
+          '<rect x="114" y="158" width="112" height="12" fill="#3a3731"/>' +
+          '<text x="274" y="168" font-family="SF Mono, monospace" font-size="8" fill="#d8d2c5">60FPS · AI</text>' +
+          '</svg>'
+        );
+      }
+
+      const STAGES = [
+        {
+          id: 'stage-01',
+          stageLabel: 'STAGE 01 · REVIEW & QR KIT',
+          price: '₱1,200',
+          featured: true,
+          cutCode: 'SEQ-01_SC-03_CUT-12',
+          headline: 'Automated review links & QR codes for local shops',
+          desc:
+            'Turn walk-in customers into 5-star reviews in seconds. Includes custom branded QR standee files, direct mobile review links, and frictionless feedback capture.',
+          deliverables: [
+            'Custom short review link + high-res printable QR posters & counter cards.',
+            'Mobile-first landing screen requiring zero app downloads.',
+            'Smart feedback routing to protect shop reputation and boost Google reviews.',
+          ],
+          note: 'Fast 24–48 hour turnaround tailored for cafes, salons, clinics, and local retail shops.',
+          tags: ['Web', 'Reviews & QR', 'Mobile'],
+          stack: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Vercel'],
+          artKind: 'stage-qr',
+        },
+        {
+          id: 'stage-02',
+          stageLabel: 'STAGE 02 · SHOP WEBSITE + REVIEWS',
+          price: '₱3,500',
+          featured: false,
+          cutCode: 'SEQ-01_SC-04_CUT-18',
+          headline: 'Custom website with built-in review booster',
+          desc:
+            'A fast, custom-designed business website paired with automated review links & QR codes so local shops look credible online and steadily grow customer feedback.',
+          deliverables: [
+            'Responsive custom website tailored to your storefront, menu, or service catalog.',
+            'Built-in automated review link & QR capture flow integrated into the site.',
+            'SEO essentials, click-to-call / map links, and blazing-fast deployment on Vercel.',
+          ],
+          note: 'Built cleanly with React, Next.js, Tailwind, and Prisma/PostgreSQL where dynamic content is needed.',
+          tags: ['Web', 'Web Apps', 'Reviews & QR'],
+          stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Prisma', 'PostgreSQL'],
+          artKind: 'stage-site',
+        },
+        {
+          id: 'stage-03',
+          stageLabel: 'STAGE 03 · CUSTOM WEB APPS',
+          price: 'Custom Quote',
+          featured: false,
+          cutCode: 'SEQ-01_SC-05_CUT-24',
+          headline: 'Interactive websites, web apps, AI film & visuals',
+          desc:
+            'Full-stack web applications, mobile-ready tools, and bespoke AI film & visual experiences engineered end-to-end under Gunsetsu.',
+          deliverables: [
+            'Custom web applications with FastAPI, Django, Next.js, PostgreSQL, Redis, and Docker.',
+            'Interactive web motion & 60fps UI choreography built with Framer Motion & modern CSS.',
+            'AI-assisted film direction, generative visuals, and rapid prototyping workflows.',
+          ],
+          note: 'Scoped directly with Lizandro V. Mamusog — reach out via email or phone for a tailored build sheet.',
+          tags: ['Web', 'Web Apps', 'AI Film', 'AI Visuals', 'Mobile'],
+          stack: ['Python', 'FastAPI', 'Django', 'Next.js', 'Docker', 'Claude', 'Gemini'],
+          artKind: 'stage-apps',
+        },
+      ];
+
+      /* =======================================================================
+         2. DOM REFERENCES & STATE
+         ======================================================================= */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const DEFAULT_CUT = 'SEQ-01_SC-03_CUT-12';
+      let motionEnabled = true;
+
+      const seqStampEl = document.getElementById('seq-stamp');
+      const filterStripEl = document.getElementById('filter-strip');
+      const stageCardsEl = document.getElementById('stage-cards');
+      const stackTabsEl = document.getElementById('stack-tabs');
+      const stackGridEl = document.getElementById('stack-grid');
+      const sketchPointerEl = document.getElementById('sketch-pointer');
+
+      const planeBgEl = document.getElementById('plane-bg');
+      const planeMidEl = document.getElementById('plane-mid');
+      const planeCoderEl = document.getElementById('plane-coder');
+      const planeFgEl = document.getElementById('plane-fg');
+
+      const modalBackdropEl = document.getElementById('modal-backdrop');
+      const modalCloseEl = document.getElementById('modal-close');
+      const modalKickerEl = document.getElementById('modal-kicker');
+      const modalTitleEl = document.getElementById('modal-title');
+      const modalArtEl = document.getElementById('modal-art');
+      const modalDescEl = document.getElementById('modal-desc');
+      const modalListEl = document.getElementById('modal-list');
+      const modalChipsEl = document.getElementById('modal-chips');
+      const modalNoteEl = document.getElementById('modal-note');
+      const modalFootLabelEl = document.getElementById('modal-foot-label');
+      const modalMailCtaEl = document.getElementById('modal-mail-cta');
+
+      let activeTag = 'All';
+      let isFiltering = false;
+      let currentCut = DEFAULT_CUT;
+      let cutSwapTimer = 0;
+      let openStage = null;
+
+      /* =======================================================================
+         3. SCENE STAMP, FILTERING & STAGGERED CARD CHOREOGRAPHY
+         ======================================================================= */
+      function setCutStamp(nextCut) {
+        if (!nextCut || nextCut === currentCut) return;
+        currentCut = nextCut;
+        if (prefersReducedMotion) {
+          seqStampEl.textContent = nextCut;
+          return;
+        }
+        clearTimeout(cutSwapTimer);
+        seqStampEl.classList.add('is-swapping');
+        cutSwapTimer = setTimeout(() => {
+          seqStampEl.textContent = nextCut;
+          seqStampEl.classList.remove('is-swapping');
+        }, 150);
+      }
+
+      function renderFilterTags() {
+        filterStripEl.innerHTML = '';
+        FILTER_TAGS.forEach((tag) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-tag' + (tag === activeTag ? ' is-active' : '');
+          btn.textContent = tag;
+          btn.setAttribute('aria-pressed', String(tag === activeTag));
+          btn.addEventListener('click', () => selectTag(tag));
+          filterStripEl.appendChild(btn);
+        });
+      }
+
+      function getFilteredStages(tag) {
+        if (tag === 'All') return STAGES;
+        return STAGES.filter((s) => s.tags.includes(tag));
+      }
+
+      function buildStageCard(stage, slotIndex) {
+        const card = document.createElement('article');
+        card.className = 'stage-card';
+        card.dataset.slot = String(slotIndex);
+        card.dataset.featured = String(stage.featured);
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Inspect ' + stage.stageLabel + ' — ' + stage.price);
+
+        const tagsHtml = stage.tags
+          .map((t) => '<span class="card-tag">' + t + '</span>')
+          .join('');
+
+        card.innerHTML =
+          '<div class="card-kicker-row">' +
+            '<span class="card-stage-label">' + stage.stageLabel + '</span>' +
+            '<span class="card-price-badge">' + stage.price + '</span>' +
+          '</div>' +
+          '<h3 class="card-headline">' + stage.headline + '</h3>' +
+          '<div class="card-art-frame">' +
+            renderPanelArt(stage.artKind) +
+            '<span class="card-cut-tag">' + stage.cutCode.split('_').pop() + '</span>' +
+          '</div>' +
+          '<div class="card-foot-row">' +
+            '<div class="card-tags">' + tagsHtml + '</div>' +
+            '<span class="card-inspect">OPEN -&gt;</span>' +
+          '</div>';
+
+        card.addEventListener('pointerenter', () => {
+          setCutStamp(stage.cutCode);
+          if (sketchPointerEl) {
+            const shifts = ['-240px', '-80px', '0px'];
+            sketchPointerEl.style.transform = 'translate3d(' + (shifts[slotIndex] || '0px') + ', 0, 0)';
+          }
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (!motionEnabled || window.innerWidth <= 760) return;
+          const rect = card.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          const scale = prefersReducedMotion ? 0.55 : 1.0;
+          const rotY = (nx * 9.5 * scale).toFixed(2);
+          const rotX = (-ny * 7.5 * scale).toFixed(2);
+          card.style.transform =
+            'perspective(950px) translate3d(0, -12px, 24px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+        });
+
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+          if (!openStage) setCutStamp(DEFAULT_CUT);
+        });
+
+        card.addEventListener('click', () => openModal(stage));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(stage);
+          }
+        });
+
+        return card;
+      }
+
+      function renderCards(items, baseDelayMs, staggerMs) {
+        stageCardsEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        const nodes = items.map((item, idx) => {
+          const el = buildStageCard(item, idx);
+          frag.appendChild(el);
+          return el;
+        });
+        stageCardsEl.appendChild(frag);
+
+        if (prefersReducedMotion) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+
+        void stageCardsEl.offsetHeight;
+        nodes.forEach((node, idx) => {
+          setTimeout(() => node.classList.add('is-visible'), baseDelayMs + idx * staggerMs);
+        });
+      }
+
+      function selectTag(nextTag) {
+        if (nextTag === activeTag || isFiltering) return;
+        activeTag = nextTag;
+        renderFilterTags();
+        const nextItems = getFilteredStages(activeTag);
+
+        if (prefersReducedMotion) {
+          renderCards(nextItems, 0, 0);
+          return;
+        }
+
+        isFiltering = true;
+        Array.from(stageCardsEl.querySelectorAll('.stage-card')).forEach((el) => {
+          el.classList.add('is-exiting');
+        });
+
+        /* Crisp 220ms fade-out -> filter -> 300ms staggered fade-in */
+        setTimeout(() => {
+          renderCards(nextItems, 20, 75);
+          isFiltering = false;
+        }, 220);
+      }
+
+      /* =======================================================================
+         4. STACK GROUP TABS
+         ======================================================================= */
+      stackTabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.stack-tab');
+        if (!btn) return;
+        const selected = btn.dataset.stack;
+
+        stackTabsEl.querySelectorAll('.stack-tab').forEach((tab) => {
+          const active = tab === btn;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+
+        const apply = () => {
+          stackGridEl.querySelectorAll('.stack-group').forEach((grp) => {
+            grp.classList.toggle('is-hidden', selected !== 'all' && grp.dataset.group !== selected);
+          });
+        };
+
+        if (prefersReducedMotion) {
+          apply();
+          return;
+        }
+        stackGridEl.classList.add('is-switching');
+        setTimeout(() => {
+          apply();
+          stackGridEl.classList.remove('is-switching');
+        }, 150);
+      });
+
+      /* =======================================================================
+         5. STORYBOARD DETAIL MODAL
+         ======================================================================= */
+      function openModal(stage) {
+        openStage = stage;
+        setCutStamp(stage.cutCode);
+        modalKickerEl.textContent = stage.cutCode + ' · ' + stage.price + ' · GUNSETSU';
+        modalTitleEl.textContent = stage.stageLabel;
+        modalArtEl.innerHTML = renderPanelArt(stage.artKind);
+        modalDescEl.textContent = stage.desc;
+        modalNoteEl.textContent = stage.note;
+        modalFootLabelEl.textContent = 'GUNSETSU / ' + stage.cutCode + ' · LIZANDRO V. MAMUSOG';
+        modalMailCtaEl.href =
+          'mailto:mamusoglizandro@gmail.com?subject=' +
+          encodeURIComponent('Inquiry — ' + stage.stageLabel + ' (' + stage.price + ')');
+
+        modalListEl.innerHTML = stage.deliverables.map((d) => '<li>' + d + '</li>').join('');
+        modalChipsEl.innerHTML = [stage.price, ...stage.tags, ...stage.stack]
+          .map((c) => '<span class="stack-chip">' + c + '</span>')
+          .join('');
+
+        modalBackdropEl.classList.add('is-open');
+        modalBackdropEl.setAttribute('aria-hidden', 'false');
+        modalCloseEl.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        if (!openStage) return;
+        openStage = null;
+        modalBackdropEl.classList.remove('is-open');
+        modalBackdropEl.setAttribute('aria-hidden', 'true');
+        setCutStamp(DEFAULT_CUT);
+      }
+
+      modalCloseEl.addEventListener('click', closeModal);
+      modalBackdropEl.addEventListener('click', (e) => {
+        if (e.target === modalBackdropEl) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openStage) closeModal();
+      });
+
+      /* =======================================================================
+         6. ZERO-LAG 3D CSS CAMERA DRIFT & PARALLAX LOOP (GPU ONLY)
+         ======================================================================= */
+      const parallax = {
+        targetX: 0,
+        targetY: 0,
+        curX: 0,
+        curY: 0,
+        rafId: 0,
+        startTime: performance.now(),
+      };
+
+      function startParallax() {
+        if (!motionEnabled || parallax.rafId) return;
+
+        function frame(now) {
+          if (document.hidden || !motionEnabled) {
+            parallax.rafId = 0;
+            return;
+          }
+          const t = (now - parallax.startTime) / 1000;
+          const amp = prefersReducedMotion ? 0.45 : 1.0;
+          // Continuous gentle 3D ambient camera breathing blended with mouse gaze
+          const idleX = (Math.sin(t * 0.62) * 0.34 + Math.cos(t * 0.31) * 0.14) * amp;
+          const idleY = Math.cos(t * 0.48) * 0.26 * amp;
+
+          parallax.curX += (parallax.targetX * amp + idleX - parallax.curX) * 0.065;
+          parallax.curY += (parallax.targetY * amp + idleY - parallax.curY) * 0.065;
+
+          const dx = parallax.curX;
+          const dy = parallax.curY;
+
+          // Layer 0 (Far BG): deep 3D window parallax + subtle perspective pan
+          planeBgEl.style.transform =
+            'translate3d(' +
+            (-dx * 16).toFixed(2) +
+            'px, ' +
+            (-dy * 10).toFixed(2) +
+            'px, -36px) rotateY(' +
+            (dx * 2.4).toFixed(2) +
+            'deg) rotateX(' +
+            (-dy * 1.8).toFixed(2) +
+            'deg) scale(1.04)';
+
+          // Layer 1 (Midground floating stage cards): 3D camera sway plane
+          planeMidEl.style.transform =
+            'translate3d(' +
+            (-dx * 6).toFixed(2) +
+            'px, ' +
+            (-dy * 4).toFixed(2) +
+            'px, 12px) rotateY(' +
+            (dx * 3.4).toFixed(2) +
+            'deg) rotateX(' +
+            (-dy * 2.2).toFixed(2) +
+            'deg)';
+
+          // Layer 1.5 (Animated 90s anime coder & desk workstation)
+          if (planeCoderEl) {
+            planeCoderEl.style.transform =
+              'translate3d(' +
+              (-dx * 10).toFixed(2) +
+              'px, ' +
+              (-dy * 5).toFixed(2) +
+              'px, 18px) rotateY(' +
+              (dx * 2.0).toFixed(2) +
+              'deg)';
+          }
+
+          // Layer 2 (Foreground drafting callouts & arrows): faster parallax depth
+          planeFgEl.style.transform =
+            'translate3d(' +
+            (-dx * 24).toFixed(2) +
+            'px, ' +
+            (-dy * 14).toFixed(2) +
+            'px, 28px) rotateY(' +
+            (dx * 2.0).toFixed(2) +
+            'deg)';
+
+          parallax.rafId = requestAnimationFrame(frame);
+        }
+
+        parallax.rafId = requestAnimationFrame(frame);
+      }
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!motionEnabled || window.innerWidth <= 760) {
+            parallax.targetX = 0;
+            parallax.targetY = 0;
+            return;
+          }
+          parallax.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          parallax.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (parallax.rafId) {
+            cancelAnimationFrame(parallax.rafId);
+            parallax.rafId = 0;
+          }
+        } else if (motionEnabled) {
+          startParallax();
+        }
+      });
+
+      /* =======================================================================
+         7. BOOTSTRAP & INTRO FADE-IN CHOREOGRAPHY
+         ======================================================================= */
+      renderFilterTags();
+      requestAnimationFrame(() => {
+        document.body.classList.add('is-ready');
+      });
+      renderCards(STAGES, 200, 80);
+      startParallax();
+    })();
+  </script>
+</body>
+</html>
