@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3664 >>
+stream
+BT 0.1 0.1 0.09 rg /F2 20 Tf 1 0 0 1 54 755 Tm (LIZANDRO V. MAMUSOG) Tj ET
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 731 Tm (GUNSETSU  |  Web, AI Film, AI Visuals & Mobile Developer) Tj ET
+BT 0.35 0.33 0.30 rg /F1 9.5 Tf 1 0 0 1 54 715 Tm (Davao City, Philippines \(GMT+8\)  |  mamusoglizandro@gmail.com  |  0995 421 8718) Tj ET
+q 0.1 0.1 0.09 RG 1.4 w 54 707 m 558 707 l S Q
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 683 Tm (PROFILE) Tj ET
+q 0.27 0.25 0.23 RG 0.6 w 54 674 m 558 674 l S Q
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 658 Tm (Full-stack web developer and creative technologist building custom websites, interactive 3D web) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 645 Tm (applications, and automated customer review & QR code systems for local shops and global clients.) Tj ET
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 622 Tm (SERVICES & PACKAGES) Tj ET
+q 0.27 0.25 0.23 RG 0.6 w 54 613 m 558 613 l S Q
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 597 Tm (- Review & QR Booster Kit \(From $19 / PHP 1,200 one-time\): Automated customer review link & custom QR setup.) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 583 Tm (- Local Shop Website + Reviews \(From $55 / PHP 3,500 one-time\): Custom business website + review & QR flow.) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 569 Tm (- Custom Web Applications & Interactive 3D Experiences \(Custom Quote\): React, Next.js, TypeScript, 60fps UI.) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 555 Tm (- Deployment & Hosting Setup: Reliable production setups on Vercel, Render, and Cloudflare Pages/Workers.) Tj ET
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 531 Tm (FEATURED PROJECTS) Tj ET
+q 0.27 0.25 0.23 RG 0.6 w 54 522 m 558 522 l S Q
+BT 0.1 0.1 0.09 rg /F2 10 Tf 1 0 0 1 54 506 Tm (Expedito House 3D Architectural Tour - Web Application / 3D Experience) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 493 Tm (Interactive 3D house tour web application built for a residential site in Catalunan Grande, Davao City.) Tj ET
+BT 0.1 0.1 0.09 rg /F2 10 Tf 1 0 0 1 54 478 Tm (Local Shop Review & QR Booster System - Automated Review Tools / QR) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 465 Tm (Frictionless mobile customer review links and print-ready counter QR standees for local shops.) Tj ET
+BT 0.1 0.1 0.09 rg /F2 10 Tf 1 0 0 1 54 450 Tm (Gunsetsu 90s Rough Layout Portfolio - Interactive 60fps Web Experience) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 437 Tm (Multi-plane CSS 3D parallax, storyboard modal inspection, and GPU-composited SVG animations.) Tj ET
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 413 Tm (TECHNICAL STACK) Tj ET
+q 0.27 0.25 0.23 RG 0.6 w 54 404 m 558 404 l S Q
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 388 Tm (Languages & Frameworks: Java, Python, C#, TypeScript, JavaScript, Next.js, React, FastAPI, Django, Tailwind, Framer Motion) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 374 Tm (Data & Operations: PostgreSQL, MySQL, Prisma, Redis, Supabase, Git, Postman, Docker, Vercel, Render, Cloudflare) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 360 Tm (AI Development Workflows: Claude, Gemini, Codex, Copilot, Antigravity) Tj ET
+BT 0.79 0.16 0.16 rg /F2 11 Tf 1 0 0 1 54 336 Tm (CONTACT & AVAILABILITY) Tj ET
+q 0.27 0.25 0.23 RG 0.6 w 54 327 m 558 327 l S Q
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 311 Tm (Email: mamusoglizandro@gmail.com  |  Phone / WhatsApp: +63 995 421 8718) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 297 Tm (Facebook: Gunsetsu / Andro Mamusog \(facebook.com/profile.php?id=61597469853568\)) Tj ET
+BT 0.1 0.1 0.09 rg /F1 10 Tf 1 0 0 1 54 283 Tm (Working remotely with clients worldwide \(GMT+8\). Typical response time: within 24 hours.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4112
+%%EOF

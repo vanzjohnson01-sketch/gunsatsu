@@ -1,4 +1,4 @@
-import type { StageArtKind } from '@/lib/axon/studies'
+import type { PortfolioArtKind, StageArtKind } from '@/lib/axon/studies'
 
 export function StagePanelArt({ kind }: { kind: StageArtKind }) {
   if (kind === 'stage-qr') {
@@ -136,4 +136,165 @@ export function StagePanelArt({ kind }: { kind: StageArtKind }) {
       </text>
     </svg>
   )
+}
+
+export function PortfolioProjectArt({ kind }: { kind: PortfolioArtKind }) {
+  if (kind === 'expedito-3d') {
+    return (
+      <svg viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="640" height="340" fill="#eee9dc" />
+        {/* Architectural Drafting Grid */}
+        <g stroke="#44403a" strokeOpacity="0.14" strokeWidth="0.9">
+          {[40, 80, 120, 160, 200, 240, 280, 320].map((y) => (
+            <line key={`h-${y}`} x1="0" y1={y} x2="640" y2={y} />
+          ))}
+          {[64, 128, 192, 256, 320, 384, 448, 512, 576].map((x) => (
+            <line key={`v-${x}`} x1={x} y1="0" x2={x} y2="340" />
+          ))}
+        </g>
+
+        {/* Isometric Lot Ground Plane — Catalunan Grande */}
+        <polygon
+          points="320,298 92,208 320,118 548,208"
+          fill="#e2dccb"
+          stroke="#1a1917"
+          strokeWidth="1.6"
+        />
+        <polygon
+          points="320,286 118,208 320,130 522,208"
+          fill="none"
+          stroke="#c92a2a"
+          strokeOpacity="0.5"
+          strokeWidth="1.1"
+          strokeDasharray="6 4"
+        />
+
+        {/* Lower Ground Floor Volume */}
+        <polygon
+          points="196,214 334,268 334,198 196,144"
+          fill="#f7f4eb"
+          stroke="#1a1917"
+          strokeWidth="2"
+        />
+        <polygon
+          points="334,268 456,218 456,148 334,198"
+          fill="#e6e0d1"
+          stroke="#1a1917"
+          strokeWidth="2"
+        />
+        {/* Glass Corner & Sliding Doors */}
+        <polygon
+          points="214,218 278,243 278,194 214,169"
+          fill="#d9d3c3"
+          stroke="#1a1917"
+          strokeWidth="1.4"
+        />
+        <line x1="246" y1="181" x2="246" y2="230" stroke="#1a1917" strokeWidth="1.2" />
+        <polygon
+          points="350,256 410,231 410,184 350,209"
+          fill="#d9d3c3"
+          stroke="#1a1917"
+          strokeWidth="1.4"
+        />
+        <line x1="380" y1="196" x2="380" y2="244" stroke="#1a1917" strokeWidth="1.2" />
+
+        {/* Upper Cantilevered Second Floor */}
+        <polygon
+          points="178,144 336,204 472,148 314,88"
+          fill="#f3efe5"
+          stroke="#1a1917"
+          strokeWidth="2"
+        />
+        <polygon
+          points="178,144 336,204 336,140 178,80"
+          fill="#fbf8f0"
+          stroke="#1a1917"
+          strokeWidth="2"
+        />
+        <polygon
+          points="336,204 472,148 472,84 336,140"
+          fill="#ded8c7"
+          stroke="#1a1917"
+          strokeWidth="2"
+        />
+        {/* Flat Modern Roof Slab + Red Elevation Guide */}
+        <polygon
+          points="168,78 336,142 482,82 314,18"
+          fill="#f6f2e8"
+          stroke="#1a1917"
+          strokeWidth="2.2"
+        />
+        <polygon
+          points="196,78 334,130 454,81 316,29"
+          fill="none"
+          stroke="#c92a2a"
+          strokeWidth="1.2"
+          strokeDasharray="5 3"
+        />
+
+        {/* Upper Floor Ribbon Window & Balcony */}
+        <polygon
+          points="200,112 312,155 312,182 200,139"
+          fill="#1a1917"
+          fillOpacity="0.12"
+          stroke="#1a1917"
+          strokeWidth="1.4"
+        />
+        <line x1="238" y1="127" x2="238" y2="154" stroke="#1a1917" strokeWidth="1.1" />
+        <line x1="276" y1="141" x2="276" y2="168" stroke="#1a1917" strokeWidth="1.1" />
+        <polygon
+          points="356,148 450,109 450,134 356,173"
+          fill="#1a1917"
+          fillOpacity="0.14"
+          stroke="#1a1917"
+          strokeWidth="1.4"
+        />
+
+        {/* 3D Orbit Camera Path + Interactive Hotspots */}
+        <ellipse
+          cx="320"
+          cy="196"
+          rx="236"
+          ry="74"
+          fill="none"
+          stroke="#c92a2a"
+          strokeWidth="1.5"
+          strokeDasharray="7 5"
+        />
+        <circle cx="246" cy="204" r="6" fill="#c92a2a" />
+        <circle cx="246" cy="204" r="11" fill="none" stroke="#c92a2a" strokeWidth="1.2" />
+        <circle cx="404" cy="142" r="5" fill="#c92a2a" />
+        <circle cx="404" cy="142" r="10" fill="none" stroke="#c92a2a" strokeWidth="1.2" />
+        <circle cx="520" cy="168" r="4.5" fill="#1a1917" />
+
+        {/* Architectural Spec Callouts */}
+        <g fontFamily="SF Mono, monospace" fontSize="9.5" fill="#1a1917">
+          <rect x="20" y="18" width="212" height="22" fill="#f6f2e8" stroke="#1a1917" strokeWidth="1.2" />
+          <text x="30" y="33" fontWeight="700">
+            EXPEDITO HOUSE &middot; 3D TOUR
+          </text>
+
+          <rect x="20" y="302" width="234" height="22" fill="#111110" />
+          <text x="30" y="316" fill="#f2eee3" fontSize="9">
+            CATALUNAN GRANDE, DAVAO CITY
+          </text>
+
+          <rect x="488" y="18" width="132" height="22" fill="#c92a2a" />
+          <text x="500" y="33" fill="#ffffff" fontWeight="700">
+            360&deg; ORBIT &middot; 60FPS
+          </text>
+        </g>
+      </svg>
+    )
+  }
+
+  if (kind === 'review-qr') {
+    return <StagePanelArt kind="stage-qr" />
+  }
+
+  if (kind === 'shop-site') {
+    return <StagePanelArt kind="stage-site" />
+  }
+
+  return <StagePanelArt kind="stage-apps" />
 }

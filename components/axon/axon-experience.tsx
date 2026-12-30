@@ -13,13 +13,25 @@ import {
 
 import { AnimeCoderScene } from './anime-coder-scene'
 import { BrandMark } from './brand-mark'
+import { PortfolioSections } from './portfolio-sections'
 import { StagePanelArt } from './storyboard-art'
 
 const DEFAULT_CUT = 'SEQ-01_SC-03_CUT-12'
 
+const SECTION_NAV = [
+  { id: 'top', label: 'Stage' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'services', label: 'Services' },
+  { id: 'pricing', label: 'Pricing' },
+  { id: 'contact', label: 'Contact' },
+] as const
+
+type SectionId = (typeof SECTION_NAV)[number]['id']
+
 type StackFilter = 'all' | 'lang' | 'data' | 'ai'
 
 export function AxonExperience() {
+  const stageContentRef = useRef<HTMLElement>(null)
   const planeBgRef = useRef<HTMLDivElement>(null)
   const planeMidRef = useRef<HTMLDivElement>(null)
   const planeCoderRef = useRef<HTMLDivElement>(null)
@@ -28,6 +40,8 @@ export function AxonExperience() {
   const closeBtnRef = useRef<HTMLButtonElement>(null)
 
   const [isReady, setIsReady] = useState(false)
+  const [activeSection, setActiveSection] = useState<SectionId>('top')
+  const [scrolledPastHero, setScrolledPastHero] = useState(false)
   const [activeTag, setActiveTag] = useState(FILTER_ALL)
   const [displayedStages, setDisplayedStages] = useState<PortfolioStage[]>(STAGES)
   const [visibleCards, setVisibleCards] = useState<Set<string>>(new Set())
@@ -223,6 +237,61 @@ export function AxonExperience() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [modalOpen, handleCloseModal])
 
+  const scrollToSection = useCallback((sectionId: string) => {
+    const container = stageContentRef.current
+    if (!container) return
+    if (sectionId === 'top') {
+      container.scrollTo({ top: 0, behavior: 'smooth' })
+      setActiveSection('top')
+      return
+    }
+    const target = document.getElementById(sectionId)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      if (
+        sectionId === 'portfolio' ||
+        sectionId === 'services' ||
+        sectionId === 'pricing' ||
+        sectionId === 'contact'
+      ) {
+        setActiveSection(sectionId)
+      }
+    }
+  }, [])
+
+  // Track scroll inside .stage-content for active nav pill and fading hero-only callouts
+  useEffect(() => {
+    const container = stageContentRef.current
+    if (!container) return
+
+    const onScroll = () => {
+      const top = container.scrollTop
+      setScrolledPastHero(top > 90)
+
+      const containerRect = container.getBoundingClientRect()
+      const ids: SectionId[] = ['contact', 'pricing', 'services', 'portfolio', 'top']
+      let current: SectionId = 'top'
+
+      for (const id of ids) {
+        if (id === 'top') {
+          current = 'top'
+          break
+        }
+        const el = document.getElementById(id)
+        if (!el) continue
+        const offsetFromTop = el.getBoundingClientRect().top - containerRect.top
+        if (offsetFromTop <= containerRect.height * 0.35) {
+          current = id
+          break
+        }
+      }
+      setActiveSection(current)
+    }
+
+    container.addEventListener('scroll', onScroll, { passive: true })
+    return () => container.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <div className={isReady ? 'is-ready' : undefined}>
       {/* Lightweight static SVG paper-grain texture */}
@@ -232,6 +301,19 @@ export function AxonExperience() {
       <div className="genga-sheet">
         {/* Top Cream Paper Margin */}
         <header className="sheet-top-margin">
+          <nav className="margin-nav" aria-label="Portfolio sections">
+            {SECTION_NAV.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`margin-nav-btn${activeSection === item.id ? ' is-active' : ''}`}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                onClick={() => scrollToSection(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
           <span className={`margin-stamp${stampSwapping ? ' is-swapping' : ''}`} aria-live="polite">
             {cutStamp}
           </span>
@@ -397,7 +479,11 @@ export function AxonExperience() {
           </span>
 
           {/* LAYER 2 (Foreground): BG Pan Arrows, CAMERA B Callouts & Sketch Arrow */}
-          <div ref={planeFgRef} className="parallax-plane plane-fg" aria-hidden="true">
+          <div
+            ref={planeFgRef}
+            className={`parallax-plane plane-fg${scrolledPastHero ? ' is-scrolled' : ''}`}
+            aria-hidden="true"
+          >
             <div className="callout-bg">
               <svg width="68" height="36" viewBox="0 0 68 36" fill="none">
                 <line x1="6" y1="18" x2="62" y2="10" stroke="#1a1917" strokeWidth="1.2" />
@@ -450,9 +536,18 @@ export function AxonExperience() {
           </div>
 
           {/* LAYER 1 (Midground): Interactive Brand/Filter Strip, 3 Stage Cards & Desk Sheets */}
-          <main className="stage-content">
-            <div className="hud-top-row">
-              <a href="#top" className="brand-pill" aria-label="Gunsatsu Studio — Lizandro V. Mamusog">
+          <main ref={stageContentRef} className="stage-content">
+            <div id="top" className="hero-stage-fold">
+              <div className="hud-top-row">
+                <a
+                  href="#top"
+                  className="brand-pill"
+                  aria-label="Gunsatsu Studio — Lizandro V. Mamusog"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection('top')
+                  }}
+                >
                 <img
                   src="/logo-lockup.png"
                   alt="Gunsatsu Studio logo"
@@ -637,6 +732,16 @@ export function AxonExperience() {
                 </div>
               </div>
             </section>
+            </div>
+
+            {/* Portfolio, Services, Pricing & Project Guide, and Contact Sections */}
+            <PortfolioSections
+              onScrollToSection={scrollToSection}
+              onCutHover={swapCutStamp}
+              onCutLeave={() => {
+                if (!modalOpen) swapCutStamp(DEFAULT_CUT)
+              }}
+            />
           </main>
         </div>
 
