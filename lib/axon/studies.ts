@@ -171,7 +171,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     title: 'Expedito House 3D Architectural Tour',
     description:
       'Result: an interactive 3D house tour web application built for a site in Catalunan Grande, Davao City.',
-    liveUrl: 'https://vanz-house-tour-git-main-vanzjohnson01-gmailcoms-projects.vercel.app/',
+    liveUrl: 'https://vanz-house-tour.vercel.app/',
     liveLabel: 'Launch Live 3D Tour',
     serviceOption: 'Custom Web App / AI Film & Visuals',
     stack: ['React', 'Next.js', 'Three.js', 'TypeScript', '60fps WebGL'],
