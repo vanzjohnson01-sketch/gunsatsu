@@ -17,7 +17,20 @@ export type FeaturedProject = {
 
 export type ServiceItem = {
   id: string
-  icon: 'globe' | 'layers' | 'star' | 'qr' | 'box' | 'cloud'
+  icon:
+    | 'globe'
+    | 'layers'
+    | 'star'
+    | 'qr'
+    | 'box'
+    | 'cloud'
+    | 'pen'
+    | 'palette'
+    | 'megaphone'
+    | 'layout'
+    | 'image'
+    | 'shirt'
+    | 'users'
   title: string
   description: string
 }
@@ -33,6 +46,12 @@ export type PricingTier = {
 export type FaqItem = {
   question: string
   answer: string
+  extraNote?: string
+}
+
+export type PricingNoteItem = {
+  lead: string
+  detail: string
 }
 
 export type PortfolioStage = {
@@ -257,6 +276,55 @@ export const SERVICES_LIST: ServiceItem[] = [
   },
 ]
 
+export const DESIGN_SERVICES_LIST: ServiceItem[] = [
+  {
+    id: 'logo-design',
+    icon: 'pen',
+    title: 'Logo Design',
+    description:
+      "Distinctive logos that capture your brand's personality and make a strong first impression.",
+  },
+  {
+    id: 'brand-identity-design',
+    icon: 'palette',
+    title: 'Brand Identity Design',
+    description:
+      'Cohesive visual systems—colors, type, and style—that keep your brand consistent everywhere.',
+  },
+  {
+    id: 'poster-advertising-design',
+    icon: 'megaphone',
+    title: 'Poster & Advertising Design',
+    description: 'Eye-catching posters and ads designed to get your message noticed.',
+  },
+  {
+    id: 'layout-editorial-design',
+    icon: 'layout',
+    title: 'Layout & Editorial Design',
+    description: 'Clean, readable layouts for publications, documents, and print materials.',
+  },
+  {
+    id: 'marketing-materials',
+    icon: 'image',
+    title: 'Marketing Materials',
+    description: 'Branded flyers, brochures, and social graphics that support your promotions.',
+  },
+  {
+    id: 'uniform-design',
+    icon: 'shirt',
+    title: 'Uniform Design',
+    description:
+      'Custom uniform designs for businesses, organizations, sports teams, and esports groups, combining unique visuals with professional branding.',
+  },
+  {
+    id: 'jersey-design',
+    icon: 'users',
+    title: 'Jersey Design',
+    description:
+      'Custom jersey designs for sports teams, tournaments, and esports groups, with team-specific colors and branding.',
+  },
+]
+
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'review-qr-kit',
@@ -279,6 +347,85 @@ export const PRICING_TIERS: PricingTier[] = [
     serviceOption: 'Custom Web App / AI Film & Visuals',
   },
 ]
+
+export const DESIGN_PRICING_TIERS: PricingTier[] = [
+  {
+    id: 'pricing-logo',
+    name: 'Logo Design',
+    priceMain: 'From $50',
+    priceSub: '≈ ₱2,750',
+    serviceOption: 'Logo Design (From $50 ≈ ₱2,750)',
+  },
+  {
+    id: 'pricing-posters',
+    name: 'Posters & Printable Designs',
+    priceMain: 'From $20',
+    priceSub: '≈ ₱1,100',
+    serviceOption: 'Posters & Printable Designs (From $20 ≈ ₱1,100)',
+  },
+  {
+    id: 'pricing-digital-ads',
+    name: 'Digital Ads',
+    priceMain: 'From $20',
+    priceSub: '≈ ₱1,100',
+    serviceOption: 'Digital Ads (From $20 ≈ ₱1,100)',
+  },
+  {
+    id: 'pricing-uniform-jersey',
+    name: 'Uniform & Jersey Layout Design',
+    priceMain: 'From $20',
+    priceSub: '≈ ₱1,100',
+    serviceOption: 'Uniform & Jersey Layout Design (From $20 ≈ ₱1,100)',
+  },
+  {
+    id: 'pricing-sublimation',
+    name: 'Full Sublimation Design',
+    priceMain: 'Negotiable',
+    serviceOption: 'Full Sublimation Design (Negotiable)',
+  },
+]
+
+export const DESIGN_PRICING_NOTES: PricingNoteItem[] = [
+  {
+    lead: 'Logo Design:',
+    detail:
+      'Includes 2 concept options, up to 2 revision rounds, and final PNG/JPG/WEBP files in color plus a basic black-and-white version. Print-ready vector files (AI, EPS, SVG) are available upon request.',
+  },
+  {
+    lead: 'Posters, Tarpaulins, Signage & Standees:',
+    detail: 'Pricing depends on size and detail.',
+  },
+  {
+    lead: 'Rates:',
+    detail:
+      'Listed in USD; approximate PHP equivalents use ₱55 = $1 for local clients and are confirmed before work starts. Best for small businesses, teams, schools, and organizations.',
+  },
+  {
+    lead: 'Uniform & Jersey Layout Design:',
+    detail: 'From $20 covers the design layout only, not physical uniform production.',
+  },
+  {
+    lead: 'Full Sublimation Design:',
+    detail: 'Pricing depends on design requirements, complexity, and project scope.',
+  },
+]
+
+export const DESIGN_QUOTE_CHECKLIST = [
+  {
+    lead: 'The design you need',
+    detail:
+      'logo, uniform or jersey, poster, signage, print materials, or digital advertisements.',
+  },
+  {
+    lead: 'Your business or team details',
+    detail:
+      'your business/team name and any relevant references, branding guidelines, or design preferences.',
+  },
+  {
+    lead: 'Your target deadline',
+    detail: 'let me know when you need the design completed.',
+  },
+] as const
 
 export const QUOTE_CHECKLIST = [
   {
@@ -306,16 +453,46 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What files will I receive?',
     answer:
-      'Your live deployed website or web app link, direct automated review link, and high-resolution QR code files ready for print or digital use.',
+      'Print-ready or web-ready files for your project. Logo projects include PNG, JPG, WEBP, plus a basic black-and-white version. Vector files (AI, EPS, SVG) are available on request.',
+    extraNote:
+      'For Web & QR projects: your live deployed website or web app link, direct automated review link, and high-resolution QR code files ready for print or digital use.',
   },
   {
     question: 'How do I pay and get started?',
     answer:
-      "Message me with your project details. I'll confirm the scope, price, deliverables, and payment schedule via GCash before work starts.",
+      "Message me with your project details. I'll confirm the scope, price, deliverables, and payment schedule in writing before work starts.",
   },
 ]
 
+export const SERVICE_SELECT_GROUPS = [
+  {
+    label: 'Creative & Print Design',
+    options: [
+      'Logo Design (From $50 ≈ ₱2,750)',
+      'Brand Identity Design',
+      'Posters & Printable Designs (From $20 ≈ ₱1,100)',
+      'Digital Ads (From $20 ≈ ₱1,100)',
+      'Layout & Editorial / Marketing Materials',
+      'Uniform & Jersey Layout Design (From $20 ≈ ₱1,100)',
+      'Full Sublimation Design (Negotiable)',
+    ],
+  },
+  {
+    label: 'Web, 3D & Review Systems',
+    options: [
+      'Review & QR Booster Kit ($19 / ₱1,200)',
+      'Local Shop Website + Reviews ($55 / ₱3,500)',
+      'Custom Web App / AI Film & Visuals',
+    ],
+  },
+] as const
+
 export const SERVICE_SELECT_OPTIONS = [
+  'Logo Design (From $50 ≈ ₱2,750)',
+  'Posters & Printable Designs (From $20 ≈ ₱1,100)',
+  'Digital Ads (From $20 ≈ ₱1,100)',
+  'Uniform & Jersey Layout Design (From $20 ≈ ₱1,100)',
+  'Full Sublimation Design (Negotiable)',
   'Review & QR Booster Kit ($19 / ₱1,200)',
   'Local Shop Website + Reviews ($55 / ₱3,500)',
   'Custom Web App / AI Film & Visuals',

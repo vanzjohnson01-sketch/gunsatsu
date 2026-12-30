@@ -1814,6 +1814,45 @@ a:focus-visible,
 }
 
 /* 2. Services Section */
+.services-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.genga-subsection-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(68, 64, 58, 0.48);
+}
+
+.genga-subsection-label {
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--guide-red);
+}
+
+.genga-subsection-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--graphite);
+}
+
+.genga-subsection-lead {
+  max-width: 68ch;
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--ink-sketch);
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1880,6 +1919,81 @@ a:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.pricing-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-group-block.is-separated {
+  padding-top: 16px;
+  border-top: 1.5px solid rgba(26, 25, 23, 0.2);
+}
+
+.pricing-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pricing-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pricing-data-table thead th {
+  text-align: left;
+  padding: 9px 6px;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-sketch);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  background: rgba(234, 228, 213, 0.72);
+}
+
+.pricing-data-table thead th.is-right {
+  text-align: right;
+}
+
+.pricing-data-table tbody td {
+  padding: 11px 6px;
+  border-bottom: 1px dashed rgba(68, 64, 58, 0.45);
+  vertical-align: baseline;
+}
+
+.pricing-bullet-notes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.pricing-bullet-notes li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-sketch);
+}
+
+.pricing-bullet-notes li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--guide-red);
+  font-weight: 700;
+}
+
+.pricing-bullet-notes strong {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
 }
 
 .pricing-table {
@@ -1978,6 +2092,22 @@ a:focus-visible,
   font-size: 12px;
 }
 
+.checklist-secondary-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(68, 64, 58, 0.4);
+}
+
+.checklist-secondary-label {
+  font-family: var(--font-condensed);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--guide-red);
+  margin-bottom: 8px;
+}
+
 .checklist-footnote {
   margin-top: 12px;
   font-size: 11px;
@@ -2014,6 +2144,13 @@ a:focus-visible,
   font-size: 11.5px;
   line-height: 1.58;
   color: var(--ink-sketch);
+}
+
+.faq-answer-sub {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--graphite);
 }
 
 /* 4. Contact Section */
@@ -2344,6 +2481,16 @@ a:focus-visible,
   .pricing-value {
     text-align: left;
     white-space: normal;
+  }
+
+  .pricing-data-table thead th,
+  .pricing-data-table tbody td {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+
+  .pricing-data-table tbody td.pricing-value {
+    text-align: right;
   }
 
   .hud-top-row {

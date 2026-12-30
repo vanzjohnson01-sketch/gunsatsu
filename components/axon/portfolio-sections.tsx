@@ -11,21 +11,32 @@ import {
   Copy,
   ExternalLink,
   FileDown,
+  FileImage,
   Globe,
   Layers,
+  LayoutTemplate,
   Mail,
+  Megaphone,
   MessageCircle,
+  Palette,
+  PenTool,
   QrCode,
   Share2,
+  Shirt,
   Star,
+  Users,
 } from 'lucide-react'
 
 import {
+  DESIGN_PRICING_NOTES,
+  DESIGN_PRICING_TIERS,
+  DESIGN_QUOTE_CHECKLIST,
+  DESIGN_SERVICES_LIST,
   FAQ_ITEMS,
   FEATURED_PROJECTS,
   PRICING_TIERS,
   QUOTE_CHECKLIST,
-  SERVICE_SELECT_OPTIONS,
+  SERVICE_SELECT_GROUPS,
   SERVICES_LIST,
   type FeaturedProject,
   type ServiceItem,
@@ -54,6 +65,20 @@ function ServiceIcon({ kind }: { kind: ServiceItem['icon'] }) {
       return <Box {...props} />
     case 'cloud':
       return <CloudUpload {...props} />
+    case 'pen':
+      return <PenTool {...props} />
+    case 'palette':
+      return <Palette {...props} />
+    case 'megaphone':
+      return <Megaphone {...props} />
+    case 'layout':
+      return <LayoutTemplate {...props} />
+    case 'image':
+      return <FileImage {...props} />
+    case 'shirt':
+      return <Shirt {...props} />
+    case 'users':
+      return <Users {...props} />
   }
 }
 
@@ -317,30 +342,60 @@ export function PortfolioSections({
         onPointerLeave={() => onCutLeave?.()}
       >
         <div className="genga-section-head">
-          <div className="genga-section-kicker">[02 / capabilities &middot; web &amp; automation]</div>
+          <div className="genga-section-kicker">[02 / capabilities &middot; creative design &amp; web]</div>
           <h2 id="services-heading" className="genga-section-title">
             Services
           </h2>
           <div className="genga-section-rule" aria-hidden="true" />
           <p className="genga-section-subtitle">
+            Discover creative design solutions tailored to your needs, from brand identity and
+            promotional materials to professional layouts that help your business stand out.
+          </p>
+        </div>
+
+        <div className="services-group-block">
+          <div className="genga-subsection-bar">
+            <span className="genga-subsection-label">[creative &amp; print design]</span>
+            <span className="genga-subsection-count">07 SERVICES</span>
+          </div>
+          <div className="services-grid">
+            {DESIGN_SERVICES_LIST.map((item) => (
+              <div key={item.id} className="service-row-card">
+                <div className="service-icon-badge" aria-hidden="true">
+                  <ServiceIcon kind={item.icon} />
+                </div>
+                <div className="service-row-copy">
+                  <h3 className="service-row-title">{item.title}</h3>
+                  <p className="service-row-desc">{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="services-group-block">
+          <div className="genga-subsection-bar">
+            <span className="genga-subsection-label">[web, 3d &amp; automation solutions]</span>
+            <span className="genga-subsection-count">06 SERVICES</span>
+          </div>
+          <p className="genga-subsection-lead">
             Discover custom web and automation solutions tailored to your business, from
             high-converting websites and web apps to automated review systems that help local shops
             grow.
           </p>
-        </div>
-
-        <div className="services-grid">
-          {SERVICES_LIST.map((item) => (
-            <div key={item.id} className="service-row-card">
-              <div className="service-icon-badge" aria-hidden="true">
-                <ServiceIcon kind={item.icon} />
+          <div className="services-grid">
+            {SERVICES_LIST.map((item) => (
+              <div key={item.id} className="service-row-card">
+                <div className="service-icon-badge" aria-hidden="true">
+                  <ServiceIcon kind={item.icon} />
+                </div>
+                <div className="service-row-copy">
+                  <h3 className="service-row-title">{item.title}</h3>
+                  <p className="service-row-desc">{item.description}</p>
+                </div>
               </div>
-              <div className="service-row-copy">
-                <h3 className="service-row-title">{item.title}</h3>
-                <p className="service-row-desc">{item.description}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
@@ -366,31 +421,87 @@ export function PortfolioSections({
         </div>
 
         <div className="pricing-guide-sheet">
-          {/* Pricing List / Table */}
-          <div className="pricing-table" role="list" aria-label="Service pricing">
-            {PRICING_TIERS.map((tier) => (
-              <div key={tier.id} className="pricing-row" role="listitem">
-                <span className="pricing-name">{tier.name}</span>
-                <span className="pricing-value">
-                  <strong className="pricing-main">{tier.priceMain}</strong>
-                  {tier.priceSub && <span className="pricing-sub"> {tier.priceSub}</span>}
-                </span>
-              </div>
-            ))}
+          {/* Creative & Print Design Pricing Table */}
+          <div className="pricing-group-block">
+            <div className="genga-subsection-bar">
+              <span className="genga-subsection-label">[creative &amp; print design rates]</span>
+              <span className="genga-subsection-count">USD / PHP</span>
+            </div>
+            <div className="pricing-table-wrap">
+              <table className="pricing-data-table" aria-label="Creative and print design pricing">
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col" className="is-right">
+                      Starting Price
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {DESIGN_PRICING_TIERS.map((tier) => (
+                    <tr key={tier.id}>
+                      <td className="pricing-name">{tier.name}</td>
+                      <td className="pricing-value">
+                        <strong className="pricing-main">{tier.priceMain}</strong>
+                        {tier.priceSub && <span className="pricing-sub"> {tier.priceSub}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="pricing-bullet-notes">
+              {DESIGN_PRICING_NOTES.map((note) => (
+                <li key={note.lead}>
+                  <strong>{note.lead}</strong> {note.detail}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Package Notes */}
-          <div className="pricing-notes">
-            <p>
-              The Review &amp; QR Booster Kit ($19 / ₱1,200 one-time) includes an automated
-              customer review link and custom QR code setup ready for local shop use. The Local Shop
-              Website + Reviews package ($55 / ₱3,500 one-time) pairs a custom business website with
-              integrated review links and QR codes.
-            </p>
-            <p>
-              Custom Web Apps / AI Film &amp; Visuals — pricing depends on features, complexity,
-              integrations, and project scope.
-            </p>
+          {/* Web, 3D & Review Systems Pricing Table */}
+          <div className="pricing-group-block is-separated">
+            <div className="genga-subsection-bar">
+              <span className="genga-subsection-label">[web, 3d &amp; review kits]</span>
+              <span className="genga-subsection-count">USD / PHP</span>
+            </div>
+            <div className="pricing-table-wrap">
+              <table className="pricing-data-table" aria-label="Web and automation pricing">
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col" className="is-right">
+                      Starting Price
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PRICING_TIERS.map((tier) => (
+                    <tr key={tier.id}>
+                      <td className="pricing-name">{tier.name}</td>
+                      <td className="pricing-value">
+                        <strong className="pricing-main">{tier.priceMain}</strong>
+                        {tier.priceSub && <span className="pricing-sub"> {tier.priceSub}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="pricing-notes">
+              <p>
+                The Review &amp; QR Booster Kit ($19 / ₱1,200 one-time) includes an automated
+                customer review link and custom QR code setup ready for local shop use. The Local
+                Shop Website + Reviews package ($55 / ₱3,500 one-time) pairs a custom business
+                website with integrated review links and QR codes.
+              </p>
+              <p>
+                Custom Web Apps / AI Film &amp; Visuals — pricing depends on features, complexity,
+                integrations, and project scope.
+              </p>
+            </div>
           </div>
 
           {/* Centered CTA */}
@@ -407,9 +518,9 @@ export function PortfolioSections({
           {/* Checklist Block + FAQ Split */}
           <div className="guide-lower-grid">
             <div className="checklist-block">
-              <h3 className="guide-subhead">What to include in your message</h3>
+              <h3 className="guide-subhead">What to Include in Your Message</h3>
               <ul className="checklist-list">
-                {QUOTE_CHECKLIST.map((item) => (
+                {DESIGN_QUOTE_CHECKLIST.map((item) => (
                   <li key={item.lead} className="checklist-item">
                     <span className="checklist-check" aria-hidden="true">
                       <Check size={14} strokeWidth={2.6} />
@@ -420,16 +531,37 @@ export function PortfolioSections({
                   </li>
                 ))}
               </ul>
+
+              <div className="checklist-secondary-wrap">
+                <div className="checklist-secondary-label">[for web, 3d &amp; review kits]</div>
+                <ul className="checklist-list">
+                  {QUOTE_CHECKLIST.map((item) => (
+                    <li key={item.lead} className="checklist-item">
+                      <span className="checklist-check" aria-hidden="true">
+                        <Check size={14} strokeWidth={2.6} />
+                      </span>
+                      <span className="checklist-copy">
+                        <strong>{item.lead}</strong> — {item.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <p className="checklist-footnote">
-                Not sure what you need yet? Send your rough idea and I&apos;ll help you scope it.
+                <em>
+                  Not sure what you need yet? Send your rough idea and I&apos;ll help you scope it.
+                </em>
               </p>
             </div>
 
             <div className="faq-block" aria-label="Frequently asked questions">
+              <h3 className="guide-subhead">FAQ</h3>
               {FAQ_ITEMS.map((faq) => (
                 <div key={faq.question} className="faq-item">
-                  <h3 className="faq-question">{faq.question}</h3>
+                  <h4 className="faq-question">{faq.question}</h4>
                   <p className="faq-answer">{faq.answer}</p>
+                  {faq.extraNote && <p className="faq-answer-sub">{faq.extraNote}</p>}
                 </div>
               ))}
             </div>
@@ -537,11 +669,16 @@ export function PortfolioSections({
                 }}
               >
                 <option value="">Select a service</option>
-                {SERVICE_SELECT_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
+                {SERVICE_SELECT_GROUPS.map((group) => (
+                  <optgroup key={group.label} label={group.label}>
+                    {group.options.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
+                <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
               </select>
               {errors.service && (
                 <span className="quote-error" role="alert">
